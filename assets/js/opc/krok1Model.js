@@ -5,8 +5,12 @@
 //   krok1Model(html)            -> { ok: true, akcia, pole, jazyk, doprava[], platby[], zvolenaDoprava, zvolenaPlatba, hlaska,
 //                                    pisPodmienky (text Shoptet Pay pod bankou, rýchla platba cez banku) }
 //   krok1Model(html, { doc })   -> to isté nad hotovým dokumentom (testy v jsdom)
+// E-mailová doprava (poukážka, opc/emailDoprava.js): len pri košíku iba s poukážkami, inak sa z ponuky vyhodí; zmenená
+// voľba sa prepíše aj do checked a pole (Step1Validate pošle novú dopravu).
 // Každá doprava a platba nesie aj html (outerHTML .radio-wrapper zo Shoptetu): sekcia na kroku 2 kreslí klon označenia
 // Shoptetu (input -> label -> .shipping-billing-name), aby fungovalo CSS (kniha § 6.5 bod 2).
+
+import { pravidloDopravy, lenPoukazky } from "./emailDoprava.js";
 
 /** Číslo z data-*-price-wv („5“, „4.0650“) alebo null. */
 function cena(el, atribut) {
@@ -106,7 +110,7 @@ export function krok1Model(html, moznosti) {
       return /\/action\/orderingProcess\/Step1Validate\/?$/i.test(f.getAttribute("action") || "");
     });
     if (!form) return { ok: false, dovod: "formular" };
-    const doprava = Array.prototype.map.call(form.querySelectorAll('input[type="radio"][name="shippingId"]'), function (i) {
+    let doprava = Array.prototype.map.call(form.querySelectorAll('input[type="radio"][name="shippingId"]'), function (i) {
       const w = i.closest(".radio-wrapper");
       const l = labelPre(doc, i);
       return Object.assign({
@@ -132,8 +136,30 @@ export function krok1Model(html, moznosti) {
         checked: !!i.checked,
       }, spolocne(w, l));
     });
+    let zmenaDopravy = false;
+    const pr = pravidloDopravy(doprava.map(function (d) { return d.nazov; }), lenPoukazky(doc));
+    if (pr && pr.zmena) {
+      const bolaZvolena = doprava.find(function (d) { return d.checked; });
+      doprava = pr.ponechat.map(function (k) { return doprava[k]; });
+      if (bolaZvolena && doprava.indexOf(bolaZvolena) < 0) {
+        bolaZvolena.checked = false;
+        const nova = doprava.find(function (d) { return !d.vydajneMiesto; }) || doprava[0];
+        nova.checked = true;
+        zmenaDopravy = true;
+      } else if (!bolaZvolena && doprava.length === 1) {
+        doprava[0].checked = true;
+        zmenaDopravy = true;
+      }
+    }
     const zd = doprava.find(function (d) { return d.checked; });
     let zp = platby.find(function (p) { return p.checked; });
+    // nová doprava nemusí dovoliť zaškrtnutú platbu (relácie) -> prvá dovolená (karta, potom iná než Apple Pay a banka)
+    if (zmenaDopravy && zd && zd.relacie.length && (!zp || zd.relacie.indexOf(zp.id) < 0)) {
+      const smie = platby.filter(function (p) { return zd.relacie.indexOf(p.id) >= 0; });
+      const np = smie.find(function (p) { return p.podmetoda === "scheme"; })
+        || smie.find(function (p) { return p.podmetoda !== "applepay" && p.podmetoda !== "pis"; }) || smie[0];
+      if (np) { if (zp) zp.checked = false; np.checked = true; zp = np; }
+    }
     // Krajina bez predvolenej platby (Nemecko, Fínsko: len Apple Pay, Google Pay, karta, žiadna zaškrtnutá, kniha § 10.42).
     // Len pri zmene štátu (opc/stat.js): karta, lebo Apple Pay telefón nemusí vedieť a rýchla platba potrebuje banku.
     if (!zp && zd && moznosti && moznosti.doplnitPlatbu) {
@@ -148,7 +174,11 @@ export function krok1Model(html, moznosti) {
     return {
       ok: true,
       akcia: form.getAttribute("action"),
-      pole: poleFormulara(form),
+      pole: zmenaDopravy ? poleFormulara(form).map(function (p) {
+        if (p[0] === "shippingId") return [p[0], zd.id];
+        if (p[0] === "billingId") return [p[0], zp.id];
+        return p;
+      }) : poleFormulara(form),
       jazyk: jazykEl ? String(jazykEl.value) : "",
       doprava: doprava,
       platby: platby,

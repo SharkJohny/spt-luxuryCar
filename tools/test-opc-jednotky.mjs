@@ -182,6 +182,71 @@ t("krok1Model doplnitPlatbu: krajina bez zaškrtnutej platby -> karta, bez voľb
   eq(krok1Model(fx("sk/krok1.html"), { doplnitPlatbu: true }).zvolenaPlatba, "5");
 });
 
+// ------------------------------------------------------------------ e-mailová doprava „E-mailom (PDF)“ len pre poukážku (opc/emailDoprava.js)
+const ED = await import("../assets/js/opc/emailDoprava.js");
+/** Krok 1 SK + doprava 999 „E-mailom (PDF)“; polozky = [sku, href][] v súhrne, emailZvoleny = session má e-mail. */
+const krok1SEmailom = (polozky, o) => {
+  o = o || {};
+  const d = new JSDOM(fx("sk/krok1.html")).window.document;
+  const w = d.getElementById("shipping-96");
+  const e = w.cloneNode(true);
+  e.id = "shipping-999"; e.setAttribute("data-id", "shipping-999");
+  const i = e.querySelector("input"); i.id = "shippingId-999"; i.value = "999"; i.setAttribute("data-relations", o.relacie || "5,103"); i.setAttribute("data-code", "");
+  e.querySelector("label").setAttribute("for", "shippingId-999");
+  e.querySelector(".shipping-billing-name").textContent = "E-mailom (PDF)";
+  if (o.emailZvoleny) { w.querySelector("input").removeAttribute("checked"); i.setAttribute("checked", ""); } else i.removeAttribute("checked");
+  w.parentNode.appendChild(e);
+  const vzor = d.querySelector("#summary-box .cart-item");
+  polozky.forEach(function (p) {
+    const c = vzor.cloneNode(true);
+    c.setAttribute("data-micro-sku", p[0]);
+    c.querySelector("a").setAttribute("href", p[1]);
+    vzor.parentNode.appendChild(c);
+  });
+  vzor.remove();
+  return "<!doctype html>" + d.documentElement.outerHTML;
+};
+const KOBEREC = ["598/DIA3", "/luxusne-autokoberce-dragonskin-diamond-line/"];
+const POUKAZKA = ["POUKAZKA-100", "/darcekova-poukazka/"];
+t("e-mailová doprava: rozpoznanie názvu a položky poukážky", () => {
+  eq(["E-mailom (PDF)", "E-mailem (PDF)", "Email", "DPD kuriér", "Expres Kurýr", "Osobný odber"].map(ED.jeEmailDoprava), [true, true, true, false, false, false]);
+  eq(ED.pravidloDopravy(["DPD", "Expres"], true), null, "bez e-mailovej dopravy nič");
+  eq(ED.pravidloDopravy(["E-mailom (PDF)"], false), null, "len e-mail a nie poukážka -> nič (nesmie ostať bez dopravy)");
+});
+t("krok1Model: bežný košík (koberce) s e-mailovou dopravou -> e-mail z ponuky preč, zvolený kuriér", () => {
+  const m = krok1Model(krok1SEmailom([KOBEREC]));
+  eq([m.ok, m.doprava.map((d) => d.id), m.zvolenaDoprava], [true, ["96"], "96"]);
+  const m2 = krok1Model(krok1SEmailom([KOBEREC], { emailZvoleny: true }));
+  eq([m2.ok, m2.doprava.map((d) => d.id), m2.zvolenaDoprava], [true, ["96"], "96"], "session mala e-mail");
+  eq(m2.pole.find((p) => p[0] === "shippingId"), ["shippingId", "96"]);
+});
+t("krok1Model: mix poukážka + koberce -> e-mail preč, bežný kuriér", () => {
+  const m = krok1Model(krok1SEmailom([POUKAZKA, KOBEREC], { emailZvoleny: true }));
+  eq([m.doprava.map((d) => d.id), m.zvolenaDoprava], [["96"], "96"]);
+});
+t("krok1Model: košík len s poukážkou -> v ponuke len e-mail a je zvolený (aj CZ kód POUKAZ-, platba podľa relácií)", () => {
+  const m = krok1Model(krok1SEmailom([POUKAZKA]));
+  eq([m.ok, m.doprava.map((d) => d.id), m.zvolenaDoprava, m.zvolenaPlatba], [true, ["999"], "999", "5"]);
+  eq(m.pole.find((p) => p[0] === "shippingId"), ["shippingId", "999"]);
+  const cz = krok1Model(krok1SEmailom([["POUKAZ-2500", "/darkovy-poukaz/"], POUKAZKA], { relacie: "103" }));
+  eq([cz.doprava.map((d) => d.id), cz.zvolenaDoprava, cz.zvolenaPlatba], [["999"], "999", "103"]);
+  eq(cz.pole.find((p) => p[0] === "billingId"), ["billingId", "103"]);
+});
+t("klasický krok 1: koberce -> riadok e-mailu skrytý a zaškrtnutý kuriér; len poukážka -> kuriér skrytý, klik na e-mail", () => {
+  const d1 = new JSDOM(krok1SEmailom([KOBEREC], { emailZvoleny: true })).window.document;
+  eq(ED.upravKrok1(d1), true);
+  eq([d1.getElementById("shipping-999").style.display, d1.getElementById("shipping-96").style.display], ["none", ""]);
+  eq([d1.getElementById("shippingId-96").checked, d1.getElementById("shippingId-999").checked], [true, false]);
+  const d2 = new JSDOM(krok1SEmailom([POUKAZKA])).window.document;
+  let klik = 0;
+  d2.getElementById("shippingId-999").addEventListener("click", () => klik++);
+  ED.upravKrok1(d2);
+  eq([d2.getElementById("shipping-96").style.display, d2.getElementById("shipping-999").style.display], ["none", ""]);
+  eq([d2.getElementById("shippingId-999").checked, klik], [true, 1]);
+  const d3 = new JSDOM(fx("sk/krok1.html")).window.document;
+  eq(ED.upravKrok1(d3), false, "bez e-mailovej dopravy sa nič nemení");
+});
+
 // ------------------------------------------------------------------ Step1Validate
 t("teloStep1: voľby nahradia zaškrtnuté, poradie polí ako formulár, bez CSRF keď je vypnuté", () => {
   const m = krok1Model(fx("sk/krok1.html"));
