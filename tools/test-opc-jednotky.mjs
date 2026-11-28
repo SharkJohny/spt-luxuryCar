@@ -234,8 +234,11 @@ t("krok1Model: košík len s poukážkou -> v ponuke len e-mail a je zvolený (a
 });
 t("klasický krok 1: koberce -> riadok e-mailu skrytý a zaškrtnutý kuriér; len poukážka -> kuriér skrytý, klik na e-mail", () => {
   const d1 = new JSDOM(krok1SEmailom([KOBEREC], { emailZvoleny: true })).window.document;
+  d1.getElementById("shipping-96").classList.remove("active");
+  d1.getElementById("shipping-999").classList.add("active"); // Shoptet: zvolený riadok má „active“
   eq(ED.upravKrok1(d1), true);
   eq([d1.getElementById("shipping-999").style.display, d1.getElementById("shipping-96").style.display], ["none", ""]);
+  eq(d1.getElementById("shipping-999").classList.contains("active"), false, "skrytý riadok bez active (checkout-3g by zlepil názvy)");
   eq([d1.getElementById("shippingId-96").checked, d1.getElementById("shippingId-999").checked], [true, false]);
   const d2 = new JSDOM(krok1SEmailom([POUKAZKA])).window.document;
   let klik = 0;
@@ -245,6 +248,65 @@ t("klasický krok 1: koberce -> riadok e-mailu skrytý a zaškrtnutý kuriér; l
   eq([d2.getElementById("shippingId-999").checked, klik], [true, 1]);
   const d3 = new JSDOM(fx("sk/krok1.html")).window.document;
   eq(ED.upravKrok1(d3), false, "bez e-mailovej dopravy sa nič nemení");
+});
+t("krok1Model prepnutaDoprava: relácia so zakázanou dopravou (e-mail pri koberci, kuriér pri samotnej poukážke)", () => {
+  eq(krok1Model(krok1SEmailom([KOBEREC], { emailZvoleny: true })).prepnutaDoprava, true);
+  eq(krok1Model(krok1SEmailom([POUKAZKA])).prepnutaDoprava, true, "poukážka a zvolený kuriér 96");
+  eq(krok1Model(krok1SEmailom([POUKAZKA], { emailZvoleny: true })).prepnutaDoprava, false);
+  eq(krok1Model(krok1SEmailom([KOBEREC])).prepnutaDoprava, false);
+  eq(krok1Model(fx("sk/krok1.html")).prepnutaDoprava, false, "bez e-mailovej dopravy");
+});
+t("OPC krok 2 prepniDopravu: e-mail v relácii + box -> Step1Validate s kuriérom a krok 2 znova; zlyhanie / slučka / banka -> krok 1", async () => {
+  const m = krok1Model(krok1SEmailom([KOBEREC], { emailZvoleny: true }));
+  const ul = () => { const d = {}; return { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); } }; };
+  const kam = [];
+  const o = (posli, u) => ({ posliStep1: posli, ulozisko: u, krok2: () => kam.push("krok2"), krok1: () => kam.push("krok1"), teraz: () => 1000000 });
+  let telo = null;
+  const u1 = ul();
+  eq(await ED.prepniDopravu(m, o((mm, v) => { telo = v; return Promise.resolve({ ok: true, ciel: "/objednavka/krok-2/" }); }, u1)), "krok2");
+  eq(telo, { shippingId: "96", billingId: "5" });
+  eq(await ED.prepniDopravu(m, o(() => { throw new Error("nesmie poslať"); }, u1)), "krok1", "druhý pokus do 60 s -> krok 1 (slučka)");
+  eq(await ED.prepniDopravu(m, o(() => Promise.resolve({ ok: false, typ: "chyby" }), ul())), "krok1");
+  eq(await ED.prepniDopravu(m, o(() => Promise.reject(new Error("siet")), ul())), "krok1");
+  const mp = Object.assign({}, m, { zvolenaPlatba: "112" });
+  eq(await ED.prepniDopravu(mp, o(() => { throw new Error("nesmie poslať"); }, ul())), "krok1", "rýchla platba cez banku");
+  const mv = krok1Model(krok1SEmailom([POUKAZKA]));
+  eq(await ED.prepniDopravu(mv, o((mm, v) => { telo = v; return { ok: true }; }, ul())), "krok2");
+  eq(telo.shippingId, "999", "samotná poukážka -> e-mail");
+  eq(kam, ["krok2", "krok1", "krok1", "krok1", "krok1", "krok2"]);
+});
+/** Krok 2 SK so súhrnom: doprava = názov v súhrne, polozky ako krok1SEmailom. */
+const krok2So = (doprava, polozky) => {
+  const d = new JSDOM(fx("sk/krok2.html")).window.document;
+  const r = d.querySelector('[data-testid="recapDeliveryMethod"]');
+  Array.prototype.slice.call(r.childNodes).forEach((n) => { if (n.nodeType === 3) n.remove(); });
+  r.appendChild(d.createTextNode(" " + doprava));
+  const vzor = d.querySelector("#summary-box .cart-item");
+  polozky.forEach(function (p) {
+    const c = vzor.cloneNode(true);
+    c.setAttribute("data-micro-sku", p[0]);
+    c.querySelector("a").setAttribute("href", p[1]);
+    vzor.parentNode.appendChild(c);
+  });
+  vzor.remove();
+  return d;
+};
+t("stráž kroku 2: e-mail v súhrne + box/koberec -> „Objednať“ zastavené a krok 1; samotná poukážka / kuriér prejde", () => {
+  const skus = (d) => {
+    let presmerovane = 0, preslo = 0;
+    eq(ED.strazKrok2(d, () => presmerovane++), true);
+    const form = d.getElementById("order-form");
+    form.addEventListener("submit", (e) => { preslo++; e.preventDefault(); });
+    const ev = new d.defaultView.Event("submit", { bubbles: true, cancelable: true });
+    form.dispatchEvent(ev);
+    return [presmerovane, preslo, ev.defaultPrevented];
+  };
+  eq(ED.dopravaZoSuhrnu(krok2So("E-mailom (PDF)", [KOBEREC])), "E-mailom (PDF)");
+  eq(skus(krok2So("E-mailom (PDF)", [KOBEREC])), [1, 0, true], "koberec + e-mail");
+  eq(skus(krok2So("E-mailom (PDF)", [POUKAZKA, ["BOX-1", "/box-do-kufra/"]])), [1, 0, true], "poukážka + box + e-mail");
+  eq(skus(krok2So("E-mailom (PDF)", [POUKAZKA])), [0, 1, true], "samotná poukážka + e-mail prejde");
+  eq(skus(krok2So("Expres kurier DPD", [KOBEREC])), [0, 1, true], "koberec + kuriér prejde");
+  eq(ED.strazKrok2(new JSDOM(fx("sk/krok1.html")).window.document), false, "mimo kroku 2 nič");
 });
 
 // ------------------------------------------------------------------ Step1Validate

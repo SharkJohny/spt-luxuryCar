@@ -136,7 +136,7 @@ export function krok1Model(html, moznosti) {
         checked: !!i.checked,
       }, spolocne(w, l));
     });
-    let zmenaDopravy = false;
+    let zmenaDopravy = false, prepnuta = false;
     const pr = pravidloDopravy(doprava.map(function (d) { return d.nazov; }), lenPoukazky(doc));
     if (pr && pr.zmena) {
       const bolaZvolena = doprava.find(function (d) { return d.checked; });
@@ -146,6 +146,7 @@ export function krok1Model(html, moznosti) {
         const nova = doprava.find(function (d) { return !d.vydajneMiesto; }) || doprava[0];
         nova.checked = true;
         zmenaDopravy = true;
+        prepnuta = true; // relácia Shoptetu má zakázanú dopravu: krok 2 ju prepne (opc/emailDoprava.js prepniDopravu)
       } else if (!bolaZvolena && doprava.length === 1) {
         doprava[0].checked = true;
         zmenaDopravy = true;
@@ -187,6 +188,7 @@ export function krok1Model(html, moznosti) {
       hlaska: text(hlaskaEl),
       pisPodmienky: pisPodmienky(doc),
       krajiny: krajinyDorucenia(doc),
+      prepnutaDoprava: prepnuta,
     };
   } catch (e) {
     return { ok: false, dovod: "vynimka" };

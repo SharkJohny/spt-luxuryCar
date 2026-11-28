@@ -21,6 +21,7 @@
 //   - odložené odoslanie (klik počas zmeny) prejde len, keď sa potvrdila presne voľba z času kliku; pri chybe alebo novej
 //     voľbe sa zruší a zákazník klikne znova.
 import { krok1Model } from "./krok1Model.js";
+import { prepniDopravu } from "./emailDoprava.js";
 import { posliStep1, nacitajKrok1, nacitajSuhrnKroku2, suhrnInfo, volbaZoSuhrnu, vytvorSync } from "./sync.js";
 import * as V from "./vzhlad.js";
 import * as P from "./polozky.js";
@@ -771,6 +772,18 @@ export function initKrok2(ctx) {
     .catch(function () { return { ok: false, dovod: "krok1-siet" }; })
     .then(function (m) {
       if (!m || !m.ok) return zachrana((m && m.dovod) || "krok1");
+      // relácia má dopravu, ktorú košík nesmie (e-mail pri boxe / kuriér pri samotnej poukážke, opc/emailDoprava.js):
+      // Step1Validate s povolenou a krok 2 znova, inak klasický krok 1; „Objednať“ medzitým stráži strazKrok2 (main.js)
+      if (m.prepnutaDoprava) {
+        ctx.stav = "krok2-prepnutie-dopravy";
+        let ss = null;
+        try { ss = window.sessionStorage; } catch (e) { ss = null; }
+        return prepniDopravu(m, {
+          posliStep1: posliStep1, ulozisko: ss,
+          krok2: function () { window.location.replace(window.location.pathname + window.location.search); },
+          krok1: function () { window.location.replace(V.CESTA_KROK1); },
+        });
+      }
       // súhrn na stránke (session Shoptetu) musí ukazovať to isté, čo má zaškrtnuté krok 1
       const info = suhrnInfo(box);
       const server = volbaZoSuhrnu(m, info);

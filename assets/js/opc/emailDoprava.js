@@ -80,7 +80,10 @@ export function upravKrok1(doc) {
     const skry = p.ponechat.indexOf(k) < 0;
     if (skry) {
       if (w.getAttribute(ZNACKA) !== "1") { w.setAttribute(ZNACKA, "1"); w.style.display = "none"; }
-      if (i.checked) zaskrtnutaSkryta = true;
+      // skrytý riadok bez „active“ aj bez zaškrtnutia: checkout-3g.js (replacingChosenShippingAndBilling) inak zlepí
+      // názvy aktívnych riadkov („Expres kurier DPDE-mailom (PDF)“), živý test 28. 11. 2026
+      if (w.classList) w.classList.remove("active");
+      if (i.checked) { zaskrtnutaSkryta = true; i.checked = false; }
     } else if (w.getAttribute(ZNACKA) === "1") {
       w.removeAttribute(ZNACKA);
       w.style.display = "";
@@ -92,6 +95,76 @@ export function upravKrok1(doc) {
     if (prva && !prva.checked) prva.click(); // klik, aby Shoptet prepočítal platby a súhrn
   }
   return true;
+}
+
+// ------------------------------------------------------------------ krok 2 (zvolená doprava z relácie Shoptetu)
+
+/** Názov dopravy v súhrne kroku 2 ([data-testid="recapDeliveryMethod"] bez ceny) alebo "". */
+export function dopravaZoSuhrnu(doc) {
+  const el = doc && doc.querySelector ? doc.querySelector('[data-testid="recapDeliveryMethod"]') : null;
+  if (!el) return "";
+  const k = el.cloneNode(true);
+  k.querySelectorAll('[data-testid="recapItemPrice"]').forEach(function (x) { x.remove(); });
+  return String(k.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+/** Krok 2 ukazuje e-mailovú dopravu, hoci košík nie je len z poukážok (box / koberce by išli bez kuriéra)? */
+export function zlaDopravaKrok2(doc) {
+  const n = dopravaZoSuhrnu(doc);
+  return !!n && jeEmailDoprava(n) && !lenPoukazky(doc);
+}
+
+/**
+ * Stráž kroku 2 (SK aj CZ, s OPC aj bez): kým súhrn ukazuje e-mailovú dopravu pri košíku, ktorý nie je len z poukážok,
+ * „Objednať“ neprejde — submit sa zastaví (capture na dokumente, registrovaný pred OPC aj pred jQuery Shoptetu) a zákazník
+ * ide na klasický krok 1, kde upravKrok1 zvolí kuriéra. Opačný prípad (len poukážka a kuriér) nie je nebezpečný, ten
+ * rieši OPC (prepniDopravu). -> true, keď stráž stojí (stránka má formulár Step2Validate)
+ */
+export function strazKrok2(doc, presmeruj) {
+  try {
+    doc = doc || document;
+    const form = Array.prototype.find.call(doc.querySelectorAll("form"), function (f) {
+      return /\/action\/orderingProcess\/Step2Validate\/?$/i.test(f.getAttribute("action") || "");
+    });
+    if (!form) return false;
+    const chod = presmeruj || function () { window.location.assign("/objednavka/krok-1/"); };
+    doc.addEventListener("submit", function (e) {
+      try {
+        if (e.target !== form || !zlaDopravaKrok2(doc)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        chod();
+      } catch (x) {}
+    }, true);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export const KLUC_PREPNUTIA = "lcdOpcPrepnutieDopravy";
+
+/**
+ * OPC krok 2: krok1Model zmenil zvolenú dopravu pravidlom (m.prepnutaDoprava) -> relácia Shoptetu má inú, než košík
+ * smie (e-mail pri boxe / kuriér pri samotnej poukážke). Step1Validate s povolenou dopravou a znova krok 2. Zlyhanie,
+ * rýchla platba cez banku (kód banky by sa stratil) alebo druhý pokus do 60 s -> klasický krok 1.
+ * o = { posliStep1, ulozisko, krok2(), krok1(), teraz() } -> Promise<"krok2" | "krok1">
+ */
+export function prepniDopravu(m, o) {
+  const krok1 = function () { o.krok1(); return "krok1"; };
+  const teraz = o.teraz ? o.teraz() : Date.now();
+  let posledne = 0;
+  try { posledne = Number(o.ulozisko && o.ulozisko.getItem(KLUC_PREPNUTIA)) || 0; } catch (e) { posledne = 0; }
+  if (teraz - posledne < 60000) return Promise.resolve(krok1());
+  try { if (o.ulozisko) o.ulozisko.setItem(KLUC_PREPNUTIA, String(teraz)); } catch (e) {}
+  const pl = m.platby.find(function (p) { return p.id === m.zvolenaPlatba; });
+  if (pl && pl.podmetoda === "pis") return Promise.resolve(krok1());
+  return Promise.resolve(o.posliStep1(m, { shippingId: m.zvolenaDoprava, billingId: m.zvolenaPlatba }))
+    .then(function (r) {
+      if (!r || !r.ok) return krok1();
+      o.krok2();
+      return "krok2";
+    }, krok1);
 }
 
 /** Klasický /objednavka/krok-1/ (SK aj CZ, aj bez OPC): pravidlo hneď a po každom prekreslení dopráv Shoptetom. */

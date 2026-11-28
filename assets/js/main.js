@@ -20,7 +20,7 @@ import { initKonfigurator1v } from "./components/konfigurator1v/index.js"; // no
 import { initCookies1v } from "./components/konfigurator1v/cookies.js"; // cookie lista v style C pre vsetkych: bublina Luxie + odkaz v pate (docs/1v-kontrakt.md §14)
 import { initAnimMimo } from "./functions/lcdAnimMimo.js"; // nekonečné animácie mimo obrazovky pozastavené (25. 10. 2026)
 import { initContactForm } from "./components/contactForm.js";
-import { initEmailDoprava } from "./opc/emailDoprava.js"; // klasicky krok 1: doprava „E-mailom (PDF)“ len pri kosiku iba s poukazkami (28. 11. 2026)
+import { initEmailDoprava, strazKrok2 } from "./opc/emailDoprava.js"; // klasicky krok 1: doprava „E-mailom (PDF)“ len pri kosiku iba s poukazkami (28. 11. 2026)
 import { initOpc, preskocKosik } from "./opc/index.js"; // one page checkout: kosik -> rovno krok 2 (len po tajnom odkaze ?opc=<KOD>, kniha OPC 28. 10. 2026; bez flagu nic)
 import { LCD_TYP_PLACEHOLDERY, lcdNorm, lcdPlatnaHodnota, lcdVyberMoznost, lcdNajdiKluc } from "./functions/autoVyber.js";
 import { vclassAuto, adresaVclass, webPresmerovania, oznacPresmerovane } from "./functions/vclassPresmerovanie.js"; // titulka: Mercedes triedy V W447 -> stránka triedy V (8. 11. 2026; CZ až s CZ_SPUSTENE)
@@ -87,7 +87,7 @@ function poBoote(fn) {
 // súbor inak nechal zákazníka zaplatiť bez nich, objednávky 1820260079 a 1120260090 prišli bez auta.
 poBoote(addNote);
 poBoote(pridajPoliaObjednavky);
-poBoote(function () { initEmailDoprava(document); }); // hneď, nie až po data.json (SK aj CZ, aj bez OPC)
+poBoote(function () { initEmailDoprava(document); strazKrok2(document); }); // hneď, nie až po data.json (SK aj CZ, aj bez OPC); krok 2: e-mail len pri samotnej poukážke
 
 $.getJSON(optionData.downloadData, function (data) {
   setupData = data;
