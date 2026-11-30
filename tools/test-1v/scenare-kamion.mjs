@@ -2,9 +2,9 @@
 // POST do košíka sa zachytí a zruší. Plán: docs/kamiony-1v-plan.md §5 (c), (e). Tvar: scenare-vzorky.mjs.
 // Nový vzhľad (--vyvoj, po vydaní --novy) sa ovláda klikmi na prvky [data-a] v #lcd1v-kamion (ako zákazník);
 // starý vzhľad (React) tieto scenáre preskočí — React pokrýva npm run truck:test a brana / nulova-zmena.
-//   kamion-platne   DAF XF106 2017–2021, prešívaná 12, lem 04, balík H19/2999, tapacír ako koberce -> 467 €, POST
+//   kamion-platne   DAF XF106 2017–2021, prešívaná 12, lem 04, balík H19/2999, tapacír ako koberce -> 498 € (cenník SK 30. 11. 2026), POST
 //                   (kroky 5–6 otázky po jednej, Michal 18. 10. 2026 večer: kam -> motív + niť -> Pokračovať -> stred rovnaký)
-//   kamion-dodavka  Fiat Ducato, jednofarebná 10G, lem 09, len stred H21/3546 -> 258 €, bez kroku tapacíru, POST
+//   kamion-dodavka  Fiat Ducato, jednofarebná 10G, lem 09, len stred H21/3546 -> 273 € (cenník SK 30. 11. 2026: 209 + 64), bez kroku tapacíru, POST
 //   kamion-neuplne  nič nevybraté -> „Pridať do košíka“ aj lišta: žiadny POST, krok 1 červený
 // Automatický posun (Michal 18. 10. 2026): po poslednej otázke kroku 5 / 6 sa krok sám zavrie a otvorí ďalší (súhrn).
 // Mierka písma (Michal 18. 10. 2026): v každom stave kroku getComputedStyle všetkých textov konfigurátora a lišty
@@ -495,7 +495,7 @@ export const SCENARE = {
       j.over(st.vozidlo === "DAF (TIR) XF106 2017-2021", "truckVehicle " + st.vozidlo);
       // telo POST bajt po bajte = docs/kamiony-snimky/post-porovnanie.json (= React); aj do výsledku (--json)
       j.over(post && post.body === vzorPost("kamion-platne"), "telo POST ≠ post-porovnanie.json react.body: " + (post ? post.body.slice(0, 160) : "žiadny POST"));
-      return { info: "467 € = " + cena.zaklad + " + " + cena.rozpis + " · POST = vzor", post: post ? post.body : null, spolu: cena.spolu };
+      return { info: "498 € = " + cena.zaklad + " + " + cena.rozpis + " · POST = vzor", post: post ? post.body : null, spolu: cena.spolu };
     },
   },
   // 25. 10. 2026 (Michal: „nie vždy to vyskroluje tam, kde má“): posun na začiatok ďalšieho kroku musí prežiť ďalšie
@@ -637,9 +637,9 @@ export const SCENARE = {
       j.over(pred.krokov === 5, "dodávka má mať 5 krokov (bez tapacíru), je " + pred.krokov);
       const { post, st, cena } = await doKosika(s, a, j, "kamion-dodavka");
       j.over(st.sel[352] === "Nie nechcem tapacír dverí" && st.sel[355] === "Nie nechcem nášivku na dverách", "tapacír v selectoch: " + st.sel[352] + " / " + st.sel[355]);
-      j.over(st.spolu === 258, "spolu " + st.spolu + " ≠ 258 €");
+      j.over(st.spolu === 273, "spolu " + st.spolu + " ≠ 273 €");
       j.over(post && post.body === vzorPost("kamion-dodavka"), "telo POST ≠ post-porovnanie.json revizia_2026_10_18: " + (post ? post.body.slice(0, 160) : "žiadny POST"));
-      return { info: "258 € = " + cena.zaklad + " + " + cena.rozpis + " · POST = vzor", post: post ? post.body : null, spolu: cena.spolu };
+      return { info: "273 € = " + cena.zaklad + " + " + cena.rozpis + " · POST = vzor", post: post ? post.body : null, spolu: cena.spolu };
     },
   },
   "kamion-neuplne": {
