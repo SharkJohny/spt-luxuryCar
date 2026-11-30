@@ -113,7 +113,7 @@ const TEXTY = {
     usetriteAspon: "ušetríte minimálne",
     pridat: "Pridať do setu",
     pridatKratko: "Pridať",
-    celkom: "Celkom s DPH", // SK platca DPH od 1. 12. 2026 (Michal 30. 11.); CZ bez DPH
+    celkom: "Celkom",
     listaAria: "Súhrn košíka",
     pridavam: "Pridávam…",
     chybaVelkost: "Zvoľte, prosím, veľkosť boxu.",

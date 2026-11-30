@@ -69,7 +69,7 @@ export const TEXTY = {
     platbyZachranaOdkaz: "podľa obchodných podmienok, bod 4.5",
     vasaObjednavka: "Vaša objednávka",
     polozky: (n) => polozky(n, "položiek"),
-    celkom: "Celkom s DPH", // SK platca DPH od 1. 12. 2026 (Michal 30. 11.); CZ bez DPH
+    celkom: "Celkom",
     // lišta dole: text z tlačidla Shoptetu (vzhlad.js textTlacidla), toto je len záloha
     objednat: "Objednať s povinnosťou platby",
     listaAria: "Celková suma a objednanie",

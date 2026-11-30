@@ -24,8 +24,6 @@ function esc(s) {
 }
 const attr = esc;
 let MENA = "€"; // vytvorUi nastaví podľa jazyka: SK „423 €“, CZ „5 807 Kč“ (tisíce oddelené nezalomiteľnou medzerou)
-/** „s DPH“ pri sume Spolu len na SK (platca DPH od 1. 12. 2026, Michal 30. 11.); CZ (Kč) nič. */
-const sDph = (tr) => (MENA === "€" ? '<small class="lcd1v-dph' + (tr || "") + '">s DPH</small>' : "");
 const eur = (n) => (MENA === "Kč" ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : n) + NB + MENA;
 const plus = (n) => "+" + NB + eur(n);
 const roky = (s) => String(s).replace(/(\d{4})-(\d{4})/g, "$1–$2");
@@ -260,7 +258,7 @@ export function vytvorUi(o) {
       '<div class="k-cena' + (zOk ? " k-cena--zdr" : "") + '"><div class="k-cena__stl">' +
       (zOk ? '<div class="k-cena__fig k-cena__bud"><div class="k-cena__stitok">Od ' + datum(zdr.od, true) + '</div><div class="k-cena__teraz"><i class="k-cena__od">' + esc(h.cena_popis.od) + ' </i><b class="k-cena__bsuma">' + eur(nBud) + "</b></div></div>" : "") +
       '<div class="k-cena__fig"><div class="k-cena__stitok">' + esc(h.cena_popis.stitok) + (zOk ? " dnes" : "") +
-      '</div><div class="k-cena__teraz"><i class="k-cena__od">' + esc(h.cena_popis.od) + ' </i><b class="k-cena__suma">' + eur(D.ceny.zaklad_eur) + "</b></div>" + sDph(" lcd1v-cena__dph") + "</div></div>" +
+      '</div><div class="k-cena__teraz"><i class="k-cena__od">' + esc(h.cena_popis.od) + ' </i><b class="k-cena__suma">' + eur(D.ceny.zaklad_eur) + "</b></div></div></div>" +
       (zOk ? '<p class="k-cena__zdr">Do ' + datum(zdr.posledny, false) + " ušetríte " + eur(nBud - zakl) + "</p>" : "") +
       '<ul class="k-cena__vc">' + h.cena_popis.v_cene.map((x) => '<li class="k-cena__vr">' + esc(x) + "</li>").join("") + "</ul></div>" +
       '<div data-k="kompat"></div><div data-k="postup"></div><div class="k-kroky" data-k="kroky"></div><div data-k="suhrn"></div>';
@@ -902,7 +900,7 @@ export function vytvorUi(o) {
     const z = znacka(), dod = z ? z.typ === "dodavka" : S.typ === "dodavka";
     const chybaju = kroky().filter((k) => !hotovy(k)), hot = !chybaju.length;
     let html = '<div class="sh">';
-    html += '<div class="k-suhrn"><span class="k-suhrn__lb">' + esc(ts.spolu) + (hot ? "" : esc(U0.suhrn_zatial)) + '</span><span class="lcd1v-suhrn__pr"><b class="k-suhrn__suma" aria-live="polite">' + eur(c.spolu) + "</b>" + sDph() + "</span></div>";
+    html += '<div class="k-suhrn"><span class="k-suhrn__lb">' + esc(ts.spolu) + (hot ? "" : esc(U0.suhrn_zatial)) + '</span><b class="k-suhrn__suma" aria-live="polite">' + eur(c.spolu) + "</b></div>";
     if (!hot) html += '<p class="sh__chyba-r">' + esc(fill(U0.suhrn_niet, { x: chybaju.map((k) => mala(T.kroky[k].nazov)).join(", ") })) + "</p>";
     if (c.usetrene > 0) html += '<p class="sh__us">' + esc(eurX(ts.usetrili, c.usetrene)) + "</p>";
     if (U.chybaKosik && !hot) html += '<p class="sh__err" role="alert">' + esc(T.kroky.chyba_kosik) + "</p>";
@@ -921,7 +919,7 @@ export function vytvorUi(o) {
     const mt = S.material ? matT(S.material) : null;
     const popis = [S.model ? znacka().meno + " " + vozTxt(S.model).replace(/\s*\d{4}–\d{4}$/, "") : "",
       mt ? druhMat(mt, true) + ", " + mt.variant : ""].filter(Boolean).join(" · ");
-    lst.innerHTML = '<div class="lcd1v-lista__c"><span class="lcd1v-lista__r"><b class="lcd1v-lista__suma"><small>' + esc(t.spolu) + " </small>" + (hot ? "" : esc(t.od) + " ") + eur(c.spolu) + "</b>" + sDph() + "</span>" +
+    lst.innerHTML = '<div class="lcd1v-lista__c"><b class="lcd1v-lista__suma"><small>' + esc(t.spolu) + " </small>" + (hot ? "" : esc(t.od) + " ") + eur(c.spolu) + "</b>" +
       '<small class="lcd1v-lista__popis">' + esc(popis) + "</small></div>" +
       '<button type="button" class="lcd1v-lista__kos" data-a="lista" data-f="lista"' + (U.odosiela ? ' disabled aria-disabled="true" aria-busy="true"' : "") + ">" + esc(hot ? t.do_kosika : t.pokracovat) + "</button>";
   }

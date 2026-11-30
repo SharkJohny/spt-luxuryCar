@@ -44,7 +44,7 @@ export const TEXTY_DAKUJEME = {
     kusy: (n) => n + " ks",
     dopravaAPlatba: "Doprava a platba",
     zadarmo: "Zadarmo",
-    spolu: "Celkom s DPH", // SK platca DPH od 1. 12. 2026 (Michal 30. 11.); CZ bez DPH
+    spolu: "Celkom",
     coBudeDalej: "Čo bude ďalej",
     teraz: "Teraz",
     krokPrijata: "Objednávka prijatá",

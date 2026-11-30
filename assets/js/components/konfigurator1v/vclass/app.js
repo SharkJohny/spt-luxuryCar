@@ -7,7 +7,7 @@
 // tlačidlo, takže rozpis v košíku aj riadok objednávky fungujú ako pri ostatných produktoch.
 import { kresli } from "./kresba.js";
 import { zdrazenie, buducaCena, datum } from "../../../functions/lcdOznam.js"; // nový cenník SK (#lcd-oznam, 17. 11. 2026)
-import { nastavTrh, data, t, cenaText, jeCz } from "./trh.js";
+import { nastavTrh, data, t, cenaText } from "./trh.js";
 import { NAHLADY_FARIEB } from "../farby-nahlady-data.js";
 import { CSS } from "./styl.js";
 import { htmlDruha, ozivVideo, otvorOkno, zrusOkno, nastavTextyCz } from "./druha.js";
@@ -140,7 +140,7 @@ export function spusti(ctx) {
   const zdr = zdrazenie();
   const nBud = zdr ? buducaCena(zaklad, zdr.pct) : NaN;
   const hZdr = zdr && nBud > zaklad ? '<em class="lh-zdr">Od ' + datum(zdr.od, true) + " od " + eur(nBud) + " · do " + datum(zdr.posledny, false) + " ešte za " + eur(zaklad) + "</em>" : "";
-  hero.innerHTML = '<div class="lh-in"><div class="lh-g"><video class="lh-v" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="' + VIDEO.alt + '"></video><button type="button" class="lh-pauza" aria-label="' + t("Zastaviť video") + '" hidden></button></div><div class="lh-tx"><div class="lh-h"></div><p class="lh-p">' + t("Prešívané autokoberce na mieru pre Mercedes triedy V v dĺžkach M, L a XL, od pedálov až po kufor. Podlahu sme naskenovali, preto sedia okolo každej koľajnice aj zásuvky. Set si poskladáte po častiach a cenu vidíte pri každom kroku.") + '</p><div class="lh-dol"><div class="lh-c"><small>' + t("od") + '</small><b>' + eur(zaklad) + '</b>' + (jeCz() ? "" : '<em class="lh-dph">s DPH</em>') + '<span>' + t("jednovrstvové autokoberce pod predné sedadlá") + '</span>' + hZdr + '</div><button type="button" class="lh-cta">' + t("Zostaviť môj set") + '</button></div></div></div>';
+  hero.innerHTML = '<div class="lh-in"><div class="lh-g"><video class="lh-v" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="' + VIDEO.alt + '"></video><button type="button" class="lh-pauza" aria-label="' + t("Zastaviť video") + '" hidden></button></div><div class="lh-tx"><div class="lh-h"></div><p class="lh-p">' + t("Prešívané autokoberce na mieru pre Mercedes triedy V v dĺžkach M, L a XL, od pedálov až po kufor. Podlahu sme naskenovali, preto sedia okolo každej koľajnice aj zásuvky. Set si poskladáte po častiach a cenu vidíte pri každom kroku.") + '</p><div class="lh-dol"><div class="lh-c"><small>' + t("od") + '</small><b>' + eur(zaklad) + '</b><span>' + t("jednovrstvové autokoberce pod predné sedadlá") + '</span>' + hZdr + '</div><button type="button" class="lh-cta">' + t("Zostaviť môj set") + '</button></div></div></div>';
   obal.insertBefore(hero, obal.firstChild);
   const povodne = { rodic: hlavicka && hlavicka.parentNode, za: hlavicka && hlavicka.nextSibling };
   const h1 = hlavicka && hlavicka.querySelector("h1");
@@ -199,7 +199,7 @@ export function spusti(ctx) {
 
   const root = document.createElement("div");
   root.id = "lcd-vclass";
-  root.innerHTML = '<div class="lv-kroky"></div><div class="lv-suhrn"><ul class="lv-rozpis" hidden></ul><div class="lv-cc" hidden><div class="lv-cc-h">' + t("Váš set je hotový") + '</div><div class="lv-cc-g"><div class="lv-cc-c"><small>' + t("Odporúčaná cena") + ' <s></s></small><span>' + t("Naša cena") + '</span><b></b></div><div class="lv-cc-z"><i class="lv-cc-s"></i><span class="lv-cc-p"></span></div></div><ul class="lv-cc-l"></ul></div><div class="lv-spolu"><span>' + t("Spolu") + '</span><div class="lv-sp-pr"><b class="lv-c2"></b>' + (jeCz() ? "" : '<small class="lv-dph">s DPH</small>') + '</div></div><p class="lv-us" hidden>' + t("V sete ušetríte") + ' <b></b></p><p class="lv-spr" hidden></p><button type="button" class="lv-cta"></button><p class="lv-dod">' + t("Šije sa až po objednávke, preto dodanie trvá 21–29 dní.") + '</p></div>';
+  root.innerHTML = '<div class="lv-kroky"></div><div class="lv-suhrn"><ul class="lv-rozpis" hidden></ul><div class="lv-cc" hidden><div class="lv-cc-h">' + t("Váš set je hotový") + '</div><div class="lv-cc-g"><div class="lv-cc-c"><small>' + t("Odporúčaná cena") + ' <s></s></small><span>' + t("Naša cena") + '</span><b></b></div><div class="lv-cc-z"><i class="lv-cc-s"></i><span class="lv-cc-p"></span></div></div><ul class="lv-cc-l"></ul></div><div class="lv-spolu"><span>' + t("Spolu") + '</span><b class="lv-c2"></b></div><p class="lv-us" hidden>' + t("V sete ušetríte") + ' <b></b></p><p class="lv-spr" hidden></p><button type="button" class="lv-cta"></button><p class="lv-dod">' + t("Šije sa až po objednávke, preto dodanie trvá 21–29 dní.") + '</p></div>';
   stlpec.appendChild(root);
   const kor = root.querySelector(".lv-kroky");
   const spr = root.querySelector(".lv-spr");
@@ -221,7 +221,7 @@ export function spusti(ctx) {
   const lista = document.createElement("div");
   lista.className = "lcd1v-lista";
   lista.id = "lcd1v-lista";
-  lista.innerHTML = '<div class="lcd1v-lista__c"><span class="lcd1v-lista__r"><b class="lcd1v-lista__suma"></b>' + (jeCz() ? "" : '<small class="lcd1v-dph">s DPH</small>') + '</span><small class="lcd1v-lista__popis"></small></div><button type="button" class="lcd1v-lista__kos"></button>';
+  lista.innerHTML = '<div class="lcd1v-lista__c"><b class="lcd1v-lista__suma"></b><small class="lcd1v-lista__popis"></small></div><button type="button" class="lcd1v-lista__kos"></button>';
   document.body.appendChild(lista);
   const mobil = window.matchMedia ? window.matchMedia(MOBIL) : { matches: false };
 

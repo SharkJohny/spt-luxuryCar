@@ -31,7 +31,6 @@ body.lcd-vclass .p-detail-inner{max-width:none}
 #lcd-vclass-hero .lh-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;color:#fff}
 #lcd-vclass-hero .lh-c small{font:600 16px var(--lv-body);color:#d9d4c6}
 #lcd-vclass-hero .lh-c b{font:800 clamp(30px,3vw,42px)/1 var(--lv-disp)}
-#lcd-vclass-hero .lh-c .lh-dph{font:600 13px var(--lv-body);font-style:normal;color:inherit;opacity:.75;white-space:nowrap}
 #lcd-vclass-hero .lh-c span{flex:1 0 100%;font:600 16px/1.35 var(--lv-body);color:#e6c877}
 #lcd-vclass-hero .lh-c .lh-zdr{flex:1 0 100%;margin-top:6px;font:600 15px/1.35 var(--lv-body);font-style:normal;color:#1f7a3f}
 #lcd-vclass-hero .lh-cta{align-self:flex-start;padding:16px 34px;border:0;border-radius:10px;background:var(--lv-zg);color:#fff;font:800 16px var(--lv-disp);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -14px rgba(47,156,104,.8)}
@@ -260,8 +259,6 @@ body.lcd-vclass .p-detail-inner{max-width:none}
 #lcd-vclass .lv-spolu[hidden]{display:none}
 #lcd-vclass .lv-spolu span{font:700 12px var(--lv-disp);letter-spacing:.1em;text-transform:uppercase;color:var(--lv-ink)}
 #lcd-vclass .lv-spolu b{font:800 30px var(--lv-disp);color:var(--lv-ink)}
-#lcd-vclass .lv-sp-pr{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-#lcd-vclass .lv-spolu .lv-dph{font:600 12px/1 var(--lv-body);color:var(--lv-mute);letter-spacing:0;text-transform:none}
 #lcd-vclass .lv-spr{margin:10px 0 0;padding:11px 13px;border-radius:9px;background:#fbf7ea;border:1px solid #e9dcae;color:var(--lv-gt);font-size:15px}
 
 /* stĺpce rovnako vysoké, kresba lepí v ľavom; starý posun fotky pri skrolovaní (stickyphotos.js) tu neplatí, po zbalení krokov by kresba ostala pod pätou */

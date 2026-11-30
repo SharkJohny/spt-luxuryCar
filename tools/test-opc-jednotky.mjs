@@ -961,9 +961,9 @@ t("VOP texty: tovar na mieru (bod 6.13), spôsoby platby v záchrane (bod 4.5) �
     eq(/z[aá]loh/i.test(p), false, web + " záloha v zozname platieb");
     eq(/bod 4\.5/.test(TEXTY[web].platbyZachranaOdkaz), true, web);
   }
-  // nikde TODO; DPH len SK „Celkom s DPH“ (SK platca DPH od 1. 12. 2026, Michal 30. 11.), CZ nikde
-  const vsetko = JSON.stringify([Object.assign({}, TEXTY.sk, { celkom: "" }), TEXTY.cz]);
-  eq([/DPH/.test(vsetko), /TODO/.test(vsetko), TEXTY.sk.celkom, /DPH/.test(TEXTY.cz.celkom)], [false, false, "Celkom s DPH", false]);
+  // nikde TODO a nikde DPH (LCD nie je platca DPH)
+  const vsetko = JSON.stringify([TEXTY.sk, TEXTY.cz]);
+  eq([/DPH/.test(vsetko), /TODO/.test(vsetko)], [false, false]);
 });
 t("pri dobierke nikde „záloha“ (Michal 31. 10. 2026): košík / krok 1 (cart.js), OPC (texty, vzhľad, krok 2), CSS, ďakovná stránka", () => {
   const koren = fileURLToPath(new URL("..", import.meta.url));
