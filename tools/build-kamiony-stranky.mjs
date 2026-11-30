@@ -234,8 +234,8 @@ const dodavkyUrl = (j) => (data.web[j] && data.web[j].dodavky) || "/" + DODAVKY_
 const jeDodavka = (s) => s.url.indexOf("/" + DODAVKY_SLUG + "-") === 0;
 const znackaSlug = (z) => "autokoberce-do-kamionu-" + z.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const znackaUrl = (z) => "/" + znackaSlug(z) + "/";
-// cena = 640 / 2452 (všetky stránky sú ich kópie, 13. 11. 2026 SK 199.00, CZ 4980.00); pri zmene ceny upraviť
-const CENA = { sk: "od 199 €", cz: "od 4&nbsp;980 Kč" };
+// cena = 640 / 2452 (všetky stránky sú ich kópie, SK od 30. 11. 2026 209.00, CZ 4980.00); pri zmene ceny upraviť
+const CENA = { sk: "od 209 €", cz: "od 4&nbsp;980 Kč" };
 const TK = {
   sk: {
     prehlad: "Vyberte značku kamiónu. Pri každom modeli nájdete fotky kobercov a konfigurátor s cenou.",
@@ -245,11 +245,11 @@ const TK = {
     inyModel: "Iný model?",
     vsetky: "Všetky značky kamiónov",
     nazov: (z) => "Autokoberce do kamiónu " + z,
-    meta: (z, m) => "Autokoberce do kamiónu " + z + " na mieru: " + m + ". Fotky kobercov a konfigurátor s cenou. Od 199 €.",
+    meta: (z, m) => "Autokoberce do kamiónu " + z + " na mieru: " + m + ". Fotky kobercov a konfigurátor s cenou. Od 209 €.",
     dodavky: "Dodávky",
     dodavkyUvod: "Vyberte model dodávky. Na stránke modelu nájdete fotky kobercov a konfigurátor s cenou.",
     dodavkyNazov: "Autokoberce do dodávky",
-    dodavkyMeta: (m) => "Autokoberce do dodávky na mieru: " + m + ". Fotky kobercov a konfigurátor s cenou. Od 199 €.",
+    dodavkyMeta: (m) => "Autokoberce do dodávky na mieru: " + m + ". Fotky kobercov a konfigurátor s cenou. Od 209 €.",
   },
   cz: {
     prehlad: "Vyberte značku kamionu. U každého modelu najdete fotky koberců a konfigurátor s cenou.",
