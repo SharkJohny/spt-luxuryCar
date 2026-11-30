@@ -32,6 +32,7 @@ const TEXTY = {
     od: "od",
     usetrite: "Ušetríte",
     spolu: "Spolu",
+    sDph: "s DPH", // Michal 30. 11. 2026: SK platca DPH od 1. 12. -> malý nápis pri „Spolu“ (CZ nie)
     dokoncite: "Dokončite výber",
     vlozte: "Vložte do košíka",
     recenzie: ["recenzia", "recenzie", "recenzií"],
@@ -219,6 +220,7 @@ export function init(ctx) {
   teraz.appendChild(od);
   teraz.appendChild(suma);
   fig.appendChild(teraz);
+  if (T.sDph) fig.appendChild(el("small", "lcd1v-dph lcd1v-cena__dph", T.sDph)); // len SK, pod „Naša cena“
   // zvýšenie cien (#lcd-oznam v HTML kódoch SK, 17. 11. 2026): stred „Od 1. 12. 2026 / od 239 €“ = dnešná × (1 + %),
   // nadol na …9; pruh dole „Do 30. 11. ušetríte ešte ďalších 20 €“. Bez oznamu (CZ, po dátume) sa nič nepridá.
   const zdr = zdrazenie();
@@ -276,7 +278,11 @@ export function init(ctx) {
   const suhrnSuma = el("b", "lcd1v-suhrn__suma");
   suhrnSuma.setAttribute("aria-live", "polite");
   suhrnSuma.setAttribute("aria-atomic", "true");
-  suhrn.appendChild(suhrnSuma);
+  // „Spolu 239 € s DPH“: suma a malý nápis vpravo v jednom celku (len SK; CZ text sDph nemá)
+  const suhrnPr = el("span", "lcd1v-suhrn__pr");
+  suhrnPr.appendChild(suhrnSuma);
+  if (T.sDph) suhrnPr.appendChild(el("small", "lcd1v-dph", T.sDph));
+  suhrn.appendChild(suhrnPr);
   doKosika.parentNode.insertBefore(suhrn, doKosika);
   vlozene.push(suhrn);
 
@@ -286,7 +292,10 @@ export function init(ctx) {
   const listaC = el("div", "lcd1v-lista__c");
   const listaSuma = el("b", "lcd1v-lista__suma");
   const listaPopis = el("small", "lcd1v-lista__popis");
-  listaC.appendChild(listaSuma);
+  const listaR = el("span", "lcd1v-lista__r");
+  listaR.appendChild(listaSuma);
+  if (T.sDph) listaR.appendChild(el("small", "lcd1v-dph", T.sDph));
+  listaC.appendChild(listaR);
   listaC.appendChild(listaPopis);
   const listaKos = el("button", "lcd1v-lista__kos");
   listaKos.type = "button";

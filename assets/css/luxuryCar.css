@@ -19073,6 +19073,14 @@ body.lcd-1v #product-detail-form .lcd1v-suhrn .lcd1v-suhrn__suma {
   font: 700 24px/1 var(--c1v-disp); font-size: clamp(24px, 3vw, 32px); color: var(--c1v-ink);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
+/* „s DPH“ pri sume Spolu (len SK, Michal 30. 11. 2026): malý nenápadný nápis vpravo za sumou; aj kamióny a trieda V (lišta) */
+body.lcd-1v .lcd1v-suhrn__pr { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+body.lcd-1v .lcd1v-dph {
+  display: inline-block; font: 600 12px/1 var(--c1v-body, inherit); letter-spacing: 0; text-transform: none; color: #6d6658; white-space: nowrap;
+}
+body.lcd-1v .lcd1v-cena__dph { display: block; margin: 4px 0 0; text-align: center; }
+body.lcd-1v .lcd1v-lista .lcd1v-lista__r { display: flex; align-items: flex-end; gap: 5px; min-width: 0; white-space: nowrap; }
+body.lcd-1v .lcd1v-lista .lcd1v-lista__r .lcd1v-dph { padding-bottom: 3px; font-size: 11px; }
 body.lcd-1v #product-detail-form .p-info-wrapper > .add-to-cart {
   order: 7; display: block; position: relative; top: auto; margin: 14px 0 0; padding: 0;
 }

@@ -751,7 +751,8 @@ t("texty SK a CZ: rovnaké kľúče, žiadne zakázané slová (záloha, dni dod
   eq(kluce(TEXTY_DAKUJEME.sk), kluce(TEXTY_DAKUJEME.cz));
   for (const w of ["sk", "cz"]) {
     const T = TEXTY_DAKUJEME[w];
-    const vsetko = JSON.stringify(T) + T.krokPripravaText("auto", "X") + T.krokPripravaText("kamion", null) + T.krokPripravaText("vzorky", "X") + T.kontaktText("1") + T.krokPlatbaPrijataText("1") + T.krokPrevzatieText("1");
+    // SK „Celkom s DPH“ je povolené (SK platca DPH od 1. 12. 2026, Michal 30. 11.); inde DPH nikde, CZ vôbec
+    const vsetko = JSON.stringify(w === "sk" ? Object.assign({}, T, { spolu: "" }) : T) + T.krokPripravaText("auto", "X") + T.krokPripravaText("kamion", null) + T.krokPripravaText("vzorky", "X") + T.kontaktText("1") + T.krokPlatbaPrijataText("1") + T.krokPrevzatieText("1");
     const z = vsetko.match(ZAKAZANE);
     over(!z, w + ": „" + (z && z[0]) + "“");
   }

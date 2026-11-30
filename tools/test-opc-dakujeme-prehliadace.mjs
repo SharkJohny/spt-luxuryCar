@@ -218,7 +218,8 @@ for (const meno of PROFILY) {
         }
         if (rozl.length) throw new Error("rozloženie/písmo:\n      " + rozl.join("\n      "));
         const text = await page.evaluate(() => document.getElementById("lcd-dakujeme").innerText);
-        const z = ZAKAZANE.exec(text);
+        // SK „Celkom s DPH“ je povolené (SK platca DPH od 1. 12. 2026, Michal 30. 11.)
+        const z = ZAKAZANE.exec(text.replace(/Celkom s DPH/gi, "Celkom"));
         if (z) throw new Error("zakázané slovo „" + z[0] + "“");
         const zel = await page.evaluate(() => Array.prototype.map.call(document.querySelectorAll("#lcd-dakujeme .lcd-dak-btn-zeleny"), (b) => getComputedStyle(b).backgroundImage));
         if (zel.length !== 1 || !/46, 125, 50/.test(zel[0])) throw new Error("zelené tlačidlo " + JSON.stringify(zel));
