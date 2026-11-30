@@ -14812,6 +14812,10 @@ html.lcd-opc body.in-krok-2 #summary-box .order-summary-item.price .price-wrappe
 html.lcd-opc body.in-krok-2 #summary-box .order-summary-item.price .price-label{font:700 13px/1.2 var(--o-disp);letter-spacing:.12em;text-transform:uppercase;color:var(--o-tmava)}
 html.lcd-opc body.in-krok-2 #summary-box .order-summary-item.price strong.price{margin:0;padding:0;font:900 30px/1 var(--o-disp);color:var(--o-ink)}
 html.lcd-opc body.in-krok-2 #summary-box [data-testid="recapFullPrice"]{font:900 30px/1 var(--o-disp);color:var(--o-ink);font-variant-numeric:tabular-nums}
+/* SK DPH (Michal 30. 11. 2026, opc/vzhlad.js vlozDph): natívne „Cena bez DPH“ vedľa sumy preč, pod sumou 2 malé sivé riadky */
+html.lcd-opc body.in-krok-2 #summary-box .price-wrapper.lcd-opc-dph-on .price-secondary{display:none !important}
+html.lcd-opc body.in-krok-2 #summary-box .lcd-opc-dph{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:8px 0 0;font:400 14px/1.4 var(--o-body);color:#7a7466;font-variant-numeric:tabular-nums}
+html.lcd-opc body.in-krok-2 #summary-box .lcd-opc-dph span:nth-child(even){text-align:right;white-space:nowrap}
 html.lcd-opc body.in-krok-2 #summary-box.lcd-opc-prepocet::after{margin:6px 0 0}
 /* PC (revízia A1, N1 — povinný súhlas celý nad kartou na 1366×657 / 768): riadky súm 6 -> 4 px od položiek, „Celkom k úhrade“
    6 + 8 -> 4 + 6 px od linky */

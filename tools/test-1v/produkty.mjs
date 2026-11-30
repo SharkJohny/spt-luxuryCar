@@ -1,5 +1,6 @@
 // Profily produktov pre tools/test-konfigurator-1v.mjs (--produkt). JADRO (T0.2, 14. 10. 2026) — mení len vydanie.
 //
+// Ceny: nový cenník SK od 30. 11. 2026 (jedno 199/209 +78/+209, dvoj 340/350 +99/+218, karoséria Combi +16 …).
 // Zdroj: plan.md §1 + §4 (priceId a ceny), produkty-sk.json (GET 13. 10. 2026), živý POST zachytený testom
 // (--zdroj cdn, 14. 10. 2026). ID parametrov test nikdy nepoužíva natvrdo: kľúče (farba, kufor, box1 …) hľadá
 // podľa data-parameter-name (pomocnik.mjs PARAMETRE). Tu sú len OČAKÁVANÉ výsledky (priceId, sumy), ktoré sa
@@ -93,24 +94,23 @@ export const PRODUKTY = {
   598: {
     url: SK + "/luxusne-autokoberce-dragonskin-diamond-line/", typ: "jedno", vzor: "diamond", nazov: "Jednovrstvové Diamond",
     scenare: [...JEDNO_PLNE, "vzor-jedno", "odporucana-jedno", ...DRUHA, ...POSUN_AUTO, ...POSUN_PRECHOD],
-    platne: { priceId: "63493", spolu: 269, odporucana: 440 },
+    platne: { priceId: "63493", spolu: 293, odporucana: 470 },
     // docs/1v-kontrakt.md §6 + beh 14. 10. 2026 (a0d3ce8)
-    ceny: { platne: 269, "kufor-classic": 363, "kufor-premium": 473, "box-1": 343, "box-2": 551, "kufor-nie": 234, "box-nie": 234, "rady-3": 389 },
+    ceny: { platne: 293, "kufor-classic": 354, "kufor-premium": 474, "box-1": 334, "box-2": 559, "kufor-nie": 215, "box-nie": 215, "rady-3": 424 },
     postKluce: "productId priceId language amount [78] [85] [88] [91] [94] [97] [74] [104] (+ parameter-85 po kliku na rádio)",
   },
   613: {
     url: SK + "/luxusne-autokoberce-dragonskin-stripe-line/", typ: "jedno", vzor: "stripe", nazov: "Jednovrstvové Stripe",
     scenare: ["brana", "nulova-zmena", "platne", "kufor-classic", "box-1", "vzor-jedno", "farba-nahlad", "vzor-prechod", "kufor-nie-cena", "odporucana-jedno", ...DRUHA],
-    platne: { priceId: "66872", spolu: 280, odporucana: null },
-    odporucana: false,
-    ceny: { platne: 280, "kufor-classic": 374 },
+    platne: { priceId: "66872", spolu: 303, odporucana: 490 }, // bežná cena v admine doplnená (30. 11. 2026 už je)
+    ceny: { platne: 303, "kufor-classic": 364 },
     postKluce: "ako 598",
   },
   610: {
     url: SK + "/luxusne-autokoberce-dragonskin-hexa-line/", typ: "jedno", vzor: "hexa", nazov: "Jednovrstvové Hexa",
     scenare: ["brana", "nulova-zmena", "platne", "kufor-classic", "kufor-nie", "vzor-jedno", "farba-nahlad", "vzor-prechod", "kufor-nie-cena", "odporucana-jedno", ...DRUHA],
-    platne: { priceId: "59803", spolu: 280, odporucana: 450 },
-    ceny: { platne: 280, "kufor-classic": 374 },
+    platne: { priceId: "59803", spolu: 303, odporucana: 490 },
+    ceny: { platne: 303, "kufor-classic": 364 },
     // admin: „autokoberce do kufru: nie“ (88/598) stojí +5 € (598 má +0 €) — D2: ukázať, nie zlyhať. overPost to hlási
     // ako upozornenie pri každej voľbe „nie“ s cenou > 0 (kufor-nie: 230 + 5 + 15 = 250 na starom webe).
     postKluce: "ako 598",
@@ -120,69 +120,68 @@ export const PRODUKTY = {
     url: SK + "/luxusne-autokoberce-dragonskin-elite-diamond-line/", typ: "dvoj", vzor: "diamond", nazov: "Dvojvrstvové Diamond",
     scenare: [...JEDNO_PLNE, "farba2-prepni", "farba2-vzhlad", "farba2-chyba", "farba2-odporucanie", "dvoj-texty", "prenos-neplatny", "rozlozenie-pretek", ...POSUN_AUTO],
     // príplatok „prvý a druhý rad“ 50 → 55 € (Michal 12. 11. 2026, SK = CZ 1 400 Kč)
-    platne: { priceId: "66989", spolu: 421, odporucana: 680 },
-    ceny: { platne: 421, "kufor-classic": 495, "box-2": 683 },
+    platne: { priceId: "66989", spolu: 455, odporucana: 730 },
+    ceny: { platne: 455, "kufor-classic": 495, "box-2": 700 },
     postKluce: "ako 598 + parameterValueId[71] (farba 2. vrstvy, variant: priceId = 71-<lux>-78-<farba>)",
   },
   604: {
     url: SK + "/luxusne-autokoberce-dragonskin-elite-hexa-line/", typ: "dvoj", vzor: "hexa", nazov: "Dvojvrstvové Hexa",
     scenare: ["brana", "nulova-zmena", "neuplne", "platne", "kufor-classic", "box-2", "farba2-vzhlad", "farba2-odporucanie", "prenos-neplatny"],
-    platne: { priceId: "67856", spolu: 432, odporucana: 700 },
+    platne: { priceId: "67856", spolu: 465, odporucana: 750 },
     // kufor-classic a box-2: odvodené z produkty-sk.json (plan §4: „ako 601“) — 362 + 129 + 15, 362 + 129 + 99 + 89 + 15
-    ceny: { platne: 432, "kufor-classic": 506, "box-2": 694 },
+    ceny: { platne: 465, "kufor-classic": 505, "box-2": 710 },
     postKluce: "ako 601",
   },
   607: {
     url: SK + "/luxusne-autokoberce-dragonskin-elite-stripe-line/", typ: "dvoj", vzor: "stripe", nazov: "Dvojvrstvové Stripe",
     scenare: ["brana", "nulova-zmena", "neuplne", "platne", "kufor-classic", "box-2", "farba2-vzhlad", "farba2-odporucanie", "prenos-neplatny"],
-    platne: { priceId: "68003", spolu: 432, odporucana: 700 },
+    platne: { priceId: "68003", spolu: 465, odporucana: 750 },
     // príplatky zjednotené s 613 v admine 22. 10. 2026 (Michal; predtým kufor 120/210, 2. box 69–114, TYP Combi +10),
     // prvý a druhý rad + 55 € ako 604 Hexa („Hexa a Stripe sú drahšie ako Diamond“): 362 + 55 + 15, 362 + 129 + 15, 362 + 129 + 99 + 89 + 15
-    ceny: { platne: 432, "kufor-classic": 506, "box-2": 694 },
+    ceny: { platne: 465, "kufor-classic": 505, "box-2": 710 },
     postKluce: "ako 601",
   },
   // ---------------------------------------------------------------- rohože do kufra (len farba 78, žiadny TYP/rozloženie/upsale)
   619: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-klasik/", typ: "kufor-classic", vzor: "diamond", nazov: "Rohož Classic Diamond",
     scenare: ROHOZ_PLNE,
-    platne: { priceId: "59869", spolu: 230, odporucana: 370 },
-    ceny: { platne: 230, dokoncit: 230 },
+    platne: { priceId: "59869", spolu: 249, odporucana: 400 },
+    ceny: { platne: 249, dokoncit: 249 },
     postKluce: "productId priceId language amount parameterValueId[78] (živý POST 14. 10. 2026, aj z „Dokončiť konfiguráciu“)",
   },
   625: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-klasik-stripe/", typ: "kufor-classic", vzor: "stripe", nazov: "Rohož Classic Stripe",
     scenare: ROHOZ_ZAKLAD,
-    platne: { priceId: "66899", spolu: 240, odporucana: null },
-    odporucana: false,
-    ceny: { platne: 240, dokoncit: 240 },
+    platne: { priceId: "66899", spolu: 259, odporucana: 420 }, // bežná cena v admine doplnená (30. 11. 2026 už je)
+    ceny: { platne: 259, dokoncit: 259 },
     postKluce: "ako 619",
   },
   622: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-klasik-hexa/", typ: "kufor-classic", vzor: "hexa", nazov: "Rohož Classic Hexa",
     scenare: ROHOZ_ZAKLAD,
-    platne: { priceId: "59941", spolu: 240, odporucana: 390 },
-    ceny: { platne: 240, dokoncit: 240 },
+    platne: { priceId: "59941", spolu: 259, odporucana: 420 },
+    ceny: { platne: 259, dokoncit: 259 },
     postKluce: "ako 619",
   },
   628: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-premium/", typ: "kufor-premium", vzor: "diamond", nazov: "Rohož Premium Diamond",
     scenare: ROHOZ_PLNE,
-    platne: { priceId: "64282", spolu: 340, odporucana: 550 },
-    ceny: { platne: 340, dokoncit: 340 },
+    platne: { priceId: "64282", spolu: 369, odporucana: 600 },
+    ceny: { platne: 369, dokoncit: 369 },
     postKluce: "ako 619",
   },
   634: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-premium-stripe/", typ: "kufor-premium", vzor: "stripe", nazov: "Rohož Premium Stripe",
     scenare: ROHOZ_ZAKLAD,
-    platne: { priceId: "60091", spolu: 350, odporucana: 560 },
-    ceny: { platne: 350, dokoncit: 350 },
+    platne: { priceId: "60091", spolu: 379, odporucana: 610 },
+    ceny: { platne: 379, dokoncit: 379 },
     postKluce: "ako 619",
   },
   631: {
     url: SK + "/luxusny-koberced-do-kufra-dragonskin-premium-hexa/", typ: "kufor-premium", vzor: "hexa", nazov: "Rohož Premium Hexa",
     scenare: ROHOZ_ZAKLAD,
-    platne: { priceId: "60073", spolu: 350, odporucana: 560 },
-    ceny: { platne: 350, dokoncit: 350 },
+    platne: { priceId: "60073", spolu: 379, odporucana: 610 },
+    ceny: { platne: 379, dokoncit: 379 },
     postKluce: "ako 619",
   },
   // ---------------------------------------------------------------- box do kufra (počet 1–3 + farba 78 + veľkosti 94/97/100)
@@ -192,8 +191,8 @@ export const PRODUKTY = {
       // skrytá karta ponuky setu hneď pod kartou „Vaše boxy do kufra“ (scenare-komplet.mjs, 17. 10. 2026; jedna karta 23. 10. 2026)
       "box-komplet-nie", "box-komplet-ano", "box-komplet-od", "box-komplet-seda", "box-komplet-bezova", "box-komplet-3", ...POSUN, "posun-bez-animacie", ...POSUN_PRECHOD],
     // živý web 29. 10. 2026: štítok „Odporúčaná cena“ už je (bežná cena doplnená) -> ×1,6 nahor na desiatky ako ostatné
-    platne: { priceId: "66932", spolu: 207, odporucana: 340 }, // 1 × M
-    ceny: { platne: 207, "box-pocet-2": 429, "box-pocet-3": 640, "box-3-na-1": 197, dokoncit: 207 },
+    platne: { priceId: "66932", spolu: 219, odporucana: 360 }, // 1 × M
+    ceny: { platne: 219, "box-pocet-2": 458, "box-pocet-3": 687, "box-3-na-1": 209, dokoncit: 219 },
     // živý POST 14. 10. 2026: select boxu, ktorý nie je v počte, ide preč z POST (živý .val(0) -> selectedIndex -1);
     // predvolené „2 ks“ bez kliku nechá 3. box v POST prázdny ([100]=)
     postKluce: "productId priceId language amount parameterValueId[78] surchargeParameterValueId[94] (+ [97] pri 2–3 ks, + [100] pri 3 ks; nepoužitý box v POST chýba)",
@@ -219,7 +218,7 @@ export const PRODUKTY = {
     scenare: ["brana", "nulova-zmena", "kamion-platne", "kamion-dodavka", "kamion-neuplne", "kamion-posun", "kamion-posun-vysoke", "kamion-blikanie"],
     platne: null,
     odporucana: false,
-    ceny: { "kamion-platne": 467, "kamion-dodavka": 258 },
+    ceny: { "kamion-platne": 498, "kamion-dodavka": 273 },
     postKluce: "productId priceId language amount + 15 × surchargeParameterValueId[NNN] (346 … 412; ako React syncToShoptet)",
   },
   // CZ 2452 (projekt 581408): ten istý konfigurátor po česky (texty-cs.js, Kč, CZ mená príplatkov); spúšťa sa len --produkt 2452

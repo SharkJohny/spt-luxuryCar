@@ -128,6 +128,7 @@ export function initKrok2(ctx) {
   const polozky = { fotky: P.citajFotky(ss), otvorene: {} };
   const rozsirPolozky = function () { try { P.rozsirPolozky(box, T, polozky); } catch (e) {} };
   rozsirPolozky();
+  try { V.vlozDph(box, ctx.trh); } catch (e) {} // SK: „z toho DPH“ + „cena bez DPH“ pod „Celkom k úhrade“
   box.addEventListener("click", function (e) { try { P.prepniDetail(e.target, box, T, polozky.otvorene); } catch (x) {} });
 
   // dizajn A (Michal 29. 10. 2026): karty 1–4 s číslom, fajka pri vyplnenej karte, popis nad poľom, adresa v 2 riadkoch.
@@ -691,6 +692,7 @@ export function initKrok2(ctx) {
   function poZmeneSuhrnu(rozpis) {
     if (rozpis) { try { changeDescription(); } catch (e) {} }
     rozsirPolozky();
+    try { V.vlozDph(box, ctx.trh); } catch (e) {}
     try {
       if (zbalene) V.obnovZbalenySuhrn(zbalene, box, T);
       const info = suhrnInfo(box);

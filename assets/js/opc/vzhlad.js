@@ -418,6 +418,32 @@ export function potvrdenieZKroku1(html, sablona, mena) {
 
 // ------------------------------------------------------------------ zbalený súhrn (telefón), lišta, kroky
 
+/**
+ * DPH v súhrne pokladne (len SK, platca DPH od 1. 12. 2026; Michal 30. 11. schválil náhľad): pod veľkou sumou „Celkom
+ * k úhrade“ dva malé sivé riadky „z toho DPH 23 %“ a „cena bez DPH“; natívny riadok Shoptetu „Cena bez DPH“ vedľa sumy
+ * skryje CSS (.lcd-opc-dph-on). DPH = celok − cena bez DPH zo Shoptetu (riadky sa vždy sčítajú na celok).
+ * CZ (neplatca) Shoptet riadok bez DPH nekreslí a trh nie je sk -> nič. Idempotentné (súhrn sa prekresľuje).
+ */
+export function vlozDph(box, trh) {
+  if (trh !== "sk" || !box) return null;
+  const nv = box.querySelector('[data-testid="recapFullPriceNoVat"]');
+  const w = nv && nv.closest(".price-wrapper");
+  const ful = w && w.querySelector('[data-testid="recapFullPrice"]');
+  if (!ful) return null;
+  const num = (t) => { const s = String(t || "").replace(/[^0-9,.]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return s ? Number(s) : NaN; };
+  const c = num(ful.textContent), b = num(nv.textContent);
+  let x = w.parentNode.querySelector(":scope > .lcd-opc-dph");
+  if (!(c > 0 && b > 0 && b <= c)) { if (x) x.remove(); w.classList.remove("lcd-opc-dph-on"); return null; }
+  const d = Math.round((c - b) * 100) / 100;
+  const fmt = (n) => n.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+  if (!x) { x = (box.ownerDocument || document).createElement("div"); x.className = "lcd-opc-dph"; w.insertAdjacentElement("afterend", x); }
+  const riadky = [["z toho DPH 23 %", fmt(d)], ["cena bez DPH", fmt(b)]];
+  const html = riadky.map((r) => "<span>" + r[0] + "</span><span>" + r[1] + "</span>").join("");
+  if (x.innerHTML !== html) x.innerHTML = html;
+  w.classList.add("lcd-opc-dph-on");
+  return { celkom: c, dph: d, bezDph: b };
+}
+
 /** Zbalený súhrn navrchu (telefón, vzor vasky.cz): „Vaša objednávka · 1 položka · Celkom €10“ ˅ -> položky s rozpisom. */
 export function vytvorZbalenySuhrn(doc, T) {
   const sum = el(doc, "summary", { class: "lcd-opc-zbalene__hlava" }, [
