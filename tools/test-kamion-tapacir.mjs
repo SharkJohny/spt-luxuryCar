@@ -117,11 +117,11 @@ test("riadok s tapacírom a súhrn bez neho (po výmene) -> súhrn doplnený v s
   rovne(d.truckOrderSummary, buildTruckOrderSummary(S_TAP, "sk"));
 });
 
-test("karta ponuky: texty SK, cena a úspora (179 € samostatne)", () => {
+test("karta ponuky: texty SK, cena a úspora (194 € samostatne)", () => {
   const p = K.ponukaTapaciru(riadok(SUR_BEZ), MAPA_SK);
   const k = K.kartaTapaciru(document, { riadok: riadok(SUR_BEZ), mapa: MAPA_SK, volby: p.volby, zmena: p.zmena, rozdiel: p.rozdiel }, { R: { trh: "sk", mena: "EUR" }, forma: "f" });
   const t = k.textContent.replace(/\s+/g, " ");
-  pravda(/Doplňte svoj kamión/.test(t) && /Tapacír dverí/.test(t) && /\+119 €/.test(t) && /ušetríte 60 €/.test(t), t);
+  pravda(/Doplňte svoj kamión/.test(t) && /Tapacír dverí/.test(t) && /\+119 €/.test(t) && /ušetríte 75 €/.test(t), t);
   pravda(k.querySelector(".lcd-vyb__btn[data-lcd-vyb=tapacir]"), "chýba tlačidlo");
 });
 

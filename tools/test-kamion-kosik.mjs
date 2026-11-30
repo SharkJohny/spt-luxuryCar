@@ -150,7 +150,7 @@ console.log("1) DAF XF106 2017–2021, prešívaná 12, lem 04, balík H19/2999,
   t.klik(a("tap", "ano")); t.klik(a("tapRovnake")); t.klik(a("tapNas", "nie"));
   sam(t, "tapacir", null, "1");
   await kontrolaKosika(t, "1", {
-    spolu: 467, usetrene: 131, pct: 22, poznamka: P423,
+    spolu: 467, usetrene: 164, pct: 26, poznamka: P423,
     selecty: { 346: PRES, 349: "Šofér + spolujazdec + stred (BALÍK)", 403: "Nášivka H19", 406: "2999 – Čierna", 409: "Nášivka H19", 412: "2999 – Čierna", 352: "Áno chcem (v konfigurátore – balík)", 388: "Rovnaký ako koberec", 391: "Rovnaká ako koberec", 394: "Rovnaké ako koberec", 355: "Nie nechcem nášivku na dverách", 397: "Bez nášivky", 400: "Bez nite", 376: "Vyberie sa v konfigurátore", 379: "Vyberie sa v konfigurátore" },
   });
 }
@@ -218,7 +218,7 @@ console.log("6a) Tapacír áno, nášivka na dverách áno (rovnaká ako na kobe
   t.klik(a("tap", "ano")); t.klik(a("tapRovnake")); t.klik(a("tapNas", "ano")); t.klik(a("tapNasRovnaka", "1"));
   sam(t, "tapacir", null, "6a");
   await kontrolaKosika(t, "6a", {
-    spolu: 516, usetrene: 171, pct: 25,
+    spolu: 516, usetrene: 211, pct: 29,
     poznamkaObsahuje: ["- Nášivky na tapacír: Chcem", "- Typ nášivky na tapacír: Rovnaká ako na koberčekoch – H19", "- Farba nášiviek na tapacíre: Rovnaká ako na koberčekoch – Čierna – 2999"],
     selecty: { 355: "Áno chcem nášivku na dverách", 397: "Rovnaká ako koberec", 400: "Rovnaká ako koberec" },
   });
@@ -439,9 +439,9 @@ console.log("17) Kroky 5 a 6 — otázky po jednej (Michal 18. 10. 2026 večer):
   over("17: každá dlaždica má fotku kabíny z assets/img/1v a „Ilustračná fotka“", dl.length === 3 && dl.every((x) => /\/assets\/img\/1v\/kamion-nasivky-kabina\.jpg$/.test(x.querySelector(".kn-scena > img").getAttribute("src")) && /Ilustračná fotka/.test(x.textContent)));
   over("17: zlaté krúžky na miestach nášiviek (3 / 2 / 1)", J(dl.map((x) => x.querySelectorAll(".kn-bod").length)) === J([3, 2, 1]));
   over("17: zlatý pás „★ Najobľúbenejšie ★“ s vetou len na všetkých troch (prvá dlaždica, vzhľad odporúčanej rohože do kufra)", !!dl[0].querySelector(".kn-dv__top") && dl[0].querySelector(".kn-dv__top").firstChild.textContent === "★ Najobľúbenejšie ★" && dl[0].querySelector(".kn-dv__veta").textContent === "Všetky tri miesta, najväčšia úspora" && dl[0].classList.contains("kn-dv__b--bal") && !dl[1].querySelector(".kn-dv__top") && !dl[2].querySelector(".kn-dv__top"));
-  over("17: pod sedadlá = Samostatne 140 € / Výhoda v sete − 51 € / V sete + 89 €", J(cen(dl[1].querySelector(".k-ucet"))) === J(R("140 €", "− 51 €", "+ 89 €")), J(cen(dl[1].querySelector(".k-ucet"))));
-  over("17: do stredu = Samostatne 70 € / Výhoda v sete − 11 € / V sete + 59 €", J(cen(dl[2].querySelector(".k-ucet"))) === J(R("70 €", "− 11 €", "+ 59 €")), J(cen(dl[2].querySelector(".k-ucet"))));
-  over("17: pod sedadlá + do stredu = Samostatne 210 € / Výhoda v sete − 71 € / V sete + 139 €", J(cen(dl[0].querySelector(".k-ucet"))) === J(R("210 €", "− 71 €", "+ 139 €")), J(cen(dl[0].querySelector(".k-ucet"))));
+  over("17: pod sedadlá = Samostatne 152 € / Výhoda v sete − 63 € / V sete + 89 €", J(cen(dl[1].querySelector(".k-ucet"))) === J(R("152 €", "− 63 €", "+ 89 €")), J(cen(dl[1].querySelector(".k-ucet"))));
+  over("17: do stredu = Samostatne 76 € / Výhoda v sete − 17 € / V sete + 59 €", J(cen(dl[2].querySelector(".k-ucet"))) === J(R("76 €", "− 17 €", "+ 59 €")), J(cen(dl[2].querySelector(".k-ucet"))));
+  over("17: pod sedadlá + do stredu = Samostatne 228 € / Výhoda v sete − 89 € / V sete + 139 €", J(cen(dl[0].querySelector(".k-ucet"))) === J(R("228 €", "− 89 €", "+ 139 €")), J(cen(dl[0].querySelector(".k-ucet"))));
   over("17: bez veľkej ceny, prečiarknutej ceny a pilulky „Ušetríte“ (cenovka z návrhu E preč)", !q(".k-cenovka") && !qa(".kn-dv s").length && !/Ušetríte/.test(tx(".kn-dv")));
   const nie = q(a("nas", "nechcem"));
   over("17: „Nie, ďakujem“ = zlaté tlačidlo pod dlaždicami", !!nie && nie.classList.contains("k-btn-zlate") && /bez nášiviek, bez príplatku/.test(nie.textContent));
@@ -523,7 +523,7 @@ console.log("17) Kroky 5 a 6 — otázky po jednej (Michal 18. 10. 2026 večer):
   over("17: krok 6 — vysvetlivka bez lemovania (červená čiara na fotke je len obrys)", tx(K6 + '[data-blok="ponuka"] > .k-pod') === "Výplň v strede panelu dverí – na fotke je vyznačená červenou.", tx(K6 + ".k-pod"));
   over("17: krok 6 — galéria 5 fotiek (data.js FOTKY_DVERI, Michal 23. 10. 2026), štítok „Tapacír dverí“ len na prvej, „Ilustračná fotka“", qa(K6 + ".kn-gal__s").length === 5 && qa(K6 + ".kn-gal__b").length === 5 && qa(K6 + ".kn-stitok").length === 1 && tx(K6 + ".kn-dvere .kn-stitok") === "Tapacír dverí" && /Ilustračná fotka/.test(tx(K6 + ".kn-dvere")), qa(K6 + ".kn-gal__s").length);
   over("17: ponuka tapacíru — výhody ako ✓ zoznam (2 riadky)", J(qa(K6 + ".kn-ponuka .kn-ponuka__ben li").map((x) => x.textContent)) === J(["Cena za oba tapacíre – šofér aj spolujazdec", "Rovnaký materiál ako koberce, alebo iný"]), J(qa(K6 + ".kn-ponuka__ben li").map((x) => x.textContent)));
-  over("17: ponuka tapacíru — Samostatne 179 € / Výhoda v sete − 60 € / V sete 119 €", J(cen(q(K6 + ".kn-ponuka .k-ucet"))) === J(R("179 €", "− 60 €", "119 €")) && !q(K6 + ".kn-ponuka s"), J(cen(q(K6 + ".kn-ponuka .k-ucet"))));
+  over("17: ponuka tapacíru — Samostatne 194 € / Výhoda v sete − 75 € / V sete 119 €", J(cen(q(K6 + ".kn-ponuka .k-ucet"))) === J(R("194 €", "− 75 €", "119 €")) && !q(K6 + ".kn-ponuka s"), J(cen(q(K6 + ".kn-ponuka .k-ucet"))));
   over("17: najprv LEN ponuka (Áno zelené, Nie zlaté), bez materiálu a nášivky na dvere", J(otvorene(K6)) === J(["ponuka"]) && q(a("tap", "ano")).classList.contains("k-btn-zelene") && q(a("tap", "nie")).classList.contains("k-btn-zlate") && !q(a("tapNas", "ano")) && !dalej6());
   t.klik(a("tap", "ano"));
   over("17: Áno -> „✓ Tapacír dverí: áno · 119 €“, karta materiálu s otázkou a dvomi voľbami (nič nepredvolené)", J(hot(K6)) === J(["ponuka"]) && /Tapacír dverí: áno · 119 €/.test(tx(K6 + '.kn-hot[data-hot="ponuka"]')) && J(otvorene(K6)) === J(["mat"]) && tx(K6 + ".kn-ot") === "Prosím, vyberte si materiál, farbu a lemovanie tapacíru" && qa(K6 + ".kn-tv__b").length === 2 && qa(K6 + ".kn-tv__b").every((x) => x.getAttribute("aria-pressed") === "false") && !q(a("tapNas", "ano")));
@@ -570,7 +570,7 @@ console.log("17) Kroky 5 a 6 — otázky po jednej (Michal 18. 10. 2026 večer):
   t.klik(a("zmenit", "mat")); t.klik(a("tapRovnake"));
   over("17: „Rovnaké ako koberce“ = hotovo, riadok ✓, potom LEN karta nášivky na dvere", S.tapRovnaky === true && J(hot(K6)) === J(["ponuka", "mat"]) && /Materiál, farba a lemovanie: rovnaké ako koberce/.test(tx(K6 + '.kn-hot[data-hot="mat"]')) && J(otvorene(K6)) === J(["nas"]));
   over("17: nášivka na dvere — výrez dverí so zlatým krúžkom „Sem príde nášivka“", /Sem príde nášivka/.test(tx(".kn-dvere--vyrez .kn-bod")) && /do stredu výplne oboch dverí/.test(tx(K6 + ".k-krok__telo")));
-  over("17: nášivka na dvere — Samostatne 89 € / Výhoda v sete − 40 € / V sete + 49 €", J(cen(q(".kn-ponuka--nas .k-ucet"))) === J(R("89 €", "− 40 €", "+ 49 €")) && !q(".kn-ponuka--nas s"), J(cen(q(".kn-ponuka--nas .k-ucet"))));
+  over("17: nášivka na dvere — Samostatne 96 € / Výhoda v sete − 47 € / V sete + 49 €", J(cen(q(".kn-ponuka--nas .k-ucet"))) === J(R("96 €", "− 47 €", "+ 49 €")) && !q(".kn-ponuka--nas s"), J(cen(q(".kn-ponuka--nas .k-ucet"))));
   over("17: nášivka na dvere — ✓ „Cena za obe nášivky – na oba tapacíre“", J(qa(".kn-ponuka--nas .kn-ponuka__ben li").map((x) => x.textContent)) === J(["Cena za obe nášivky – na oba tapacíre"]));
   t.klik(a("tapNas", "ano"));
   const tn = qa('.kn-rv__b[data-a="tapNasRovnaka"]');
@@ -685,7 +685,7 @@ console.log("20) 1B hlavička a 6A ceny v hlavičkách krokov, súhrn bez karty 
   over("20: krok 5 = „{rozsah} · {motív} · niť {farba} · + 139 €“", vy("nasivky") === "Pod sedadlá šoféra a spolujazdca + do stredu · Kamión · niť čierna · + 139 €", vy("nasivky"));
   t.klik(a("tap", "ano")); t.klik(a("tapRovnake")); t.klik(a("tapNas", "nie"));
   over("20: krok 6 ako koberce = „Rovnaký ako koberce · + 119 €“ (jeden riadok)", vy("tapacir") === "Rovnaký ako koberce · + 119 €" && !vyR("tapacir").length, vy("tapacir"));
-  over("20: všetko vybraté -> „Spolu 467 €“, „Ušetríte 131 €…“, „Pridať do košíka“, bez „Zatiaľ nevybraté“", tx(".k-suhrn__lb") === "Spolu" && tx(".k-suhrn__suma") === "467 €" && /^Ušetríte 131 € oproti samostatnému nákupu$/.test(tx(".sh__us")) && tx(".k-kosik") === "Pridať do košíka" && !q(".sh__chyba-r"), tx('[data-k="suhrn"]'));
+  over("20: všetko vybraté -> „Spolu 467 €“, „Ušetríte 164 €…“, „Pridať do košíka“, bez „Zatiaľ nevybraté“", tx(".k-suhrn__lb") === "Spolu" && tx(".k-suhrn__suma") === "467 €" && /^Ušetríte 164 € oproti samostatnému nákupu$/.test(tx(".sh__us")) && tx(".k-kosik") === "Pridať do košíka" && !q(".sh__chyba-r"), tx('[data-k="suhrn"]'));
   // tapacír inak + nášivka na dvere ako na kobercoch -> dva riadky
   t.klik(a("krok", "tapacir")); t.klik(a("zmenit", "mat")); t.klik(a("tapZmenit"));
   t.klik(a("tapMat", "Mikrosemiš – dvojfarebný")); t.klik(a("tapFarba", "2N")); t.klik(a("tapLem", "11")); potvrd(t, "tapMat");

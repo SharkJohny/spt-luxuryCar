@@ -846,6 +846,7 @@ function formatPrice(amount) {
   return `${PRICE_FORMATTER.format(amount)} ${CURRENCY}`;
 }
 
+// *_SAMO (prečiarknuté) = kamion/data.js PRECIARKNUTE_EUR, nový cenník SK 30. 11. 2026 (rovnaké % zľavy); predajné ceny sú záloha, živé idú zo Shoptetu
 const FALLBACK_PRICES_EUR = {
   BASE: 199,
   MATERIAL: {
@@ -863,13 +864,13 @@ const FALLBACK_PRICES_EUR = {
     "boky+stred": 139,
   },
   NASIVKY_SAMO: {
-    "boky": 140,
-    "stred": 70,
+    "boky": 152,
+    "stred": 76,
   },
   TAPACIR_BUNDLE: 119,
-  TAPACIR_SAMO: 179,
+  TAPACIR_SAMO: 194,
   NASIVKA_DVERE: 49,
-  NASIVKA_DVERE_SAMO: 89,
+  NASIVKA_DVERE_SAMO: 96,
 };
 
 // CZ ceník pro chvíli, kdy Shoptet ještě nevykreslil příplatkové selecty.

@@ -24,7 +24,10 @@ const img = (f) => {
 };
 
 /** Prečiarknuté „samostatne“ ceny (EUR) — v Shoptete nie sú, natvrdo v konfigurator.gen.jsx FALLBACK_PRICES_EUR. */
-export const PRECIARKNUTE_EUR = { nasivky_balik: 210, nasivky_sofer_spolujazdec: 140, nasivky_len_stred: 70, tapacir: 179, nasivka_na_dverach: 89 };
+/** Nový cenník SK 30. 11. 2026 (v sete stred 64, šofér + spolujazdec 97, všetky tri 149, tapacír 129, nášivka na tapacír 53):
+ *  Michal „percentá zľavy ako pred zmenou“ -> prečiarknuté × nová / stará cena v sete (predtým 70 / 140 / 210 / 179 / 89 €);
+ *  balík = stred + šofér a spolujazdec ako doteraz. */
+export const PRECIARKNUTE_EUR = { nasivky_balik: 228, nasivky_sofer_spolujazdec: 152, nasivky_len_stred: 76, tapacir: 194, nasivka_na_dverach: 96 };
 /** To isté pre CZ 2452 (Kč) — konfigurator.gen.jsx FALLBACK_PRICES_CZK (NASIVKY_SAMO 3500 + 1750, TAPACIR_SAMO, NASIVKA_DVERE_SAMO);
  *  kurz 25 Kč/€ zaokrúhlený na celé desiatky (Michal 2. 11. 2026). Nášivky samostatne: stred 70 €, šofér + spolujazdec
  *  140 €, všetky tri 210 € (Michalov cenník 2. 11. 2026). */
