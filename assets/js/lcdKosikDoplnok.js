@@ -294,9 +294,9 @@ const TEXTY = {
 
 const VELKOSTI = ["S", "M", "L", "XL"];
 const TTL = 24 * 3600 * 1000;
-const KLUC_MAPY = "lcdPriplatky:v3:"; // v2: + varianty (vpar) a kombinácie variantov -> priceId a cena (kom); v3: + poradie hodnôt (params/vpar .p) a hlavná fotka (foto)
-const KLUC_CIEN = "lcdSamostatne:v3:"; // v2: + zaklad, p1, p2 (2 boxy rôznych veľkostí); v3: p2 len kladný
-const KLUC_PREMIUM = "lcdSamostatnePremium:v1:"; // cena samostatnej rohože Premium (len konfigurátor 1V; košík ju nečíta)
+const KLUC_MAPY = "lcdPriplatky:v4:"; // v4: nový cenník SK 30. 11. 2026 (staré ceny z cache sa nečítajú); v2: + varianty (vpar) a kombinácie variantov -> priceId a cena (kom); v3: + poradie hodnôt (params/vpar .p) a hlavná fotka (foto)
+const KLUC_CIEN = "lcdSamostatne:v4:"; // v4: nový cenník SK 30. 11. 2026; v2: + zaklad, p1, p2 (2 boxy rôznych veľkostí); v3: p2 len kladný
+const KLUC_PREMIUM = "lcdSamostatnePremium:v2:"; // v2: nový cenník SK 30. 11. 2026; cena samostatnej rohože Premium (len konfigurátor 1V; košík ju nečíta)
 const KLUC_NIE = "lcdDoplnokNie:";
 const KLUC_HOTOVO = "lcdDoplnokHotovo";
 const KLUC_OBNOVA = "lcdDoplnokObnova:";

@@ -23,7 +23,7 @@ import { PARAMETRE } from "./ctx.js";
 import { najdiProdukt } from "./produkty.js";
 
 const TTL = 24 * 3600 * 1000;
-const KLUC = "lcd1vStranka:v2:"; // + cesta (localStorage je podľa domény -> SK a CZ sa nemiešajú)
+const KLUC = "lcd1vStranka:v3:"; // v3: nový cenník SK 30. 11. 2026 (staré ceny z cache v2 sa nečítajú); // + cesta (localStorage je podľa domény -> SK a CZ sa nemiešajú)
 const pamat = new Map(); // kľúč -> Promise({ cena, mapa, bezna }) na celé zobrazenie stránky
 const NIC = function () { return { cena: null, mapa: null, bezna: false }; };
 

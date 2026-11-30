@@ -60,7 +60,7 @@ over(MAPA && MAPA.pid === "646" && V.platnaMapa(MAPA), "živá mapa produktu 646
 const fp = (meno, text) => { const id = V.idParametra(MAPA, meno); const o = id && V.idHodnoty(MAPA, id, text); return o ? MAPA.params[id].o[o].fp : NaN; };
 over(fp(ROZL, rozSet("M")) === 600 && fp(ROZL, rozSet("L")) === 700 && fp(ROZL, rozSet("XL")) === 800, "Shoptet: 2. a 3. rad k predným 600 / 700 / 800 €");
 over(fp(ROH, ROHOZ[0]) === 250 && fp(ROH, ROHOZ_SAM) === 40 && fp(F2, "Lux Color 10") === 150, "Shoptet: rohož 250 €, samotná rohož +40 €, druhá vrstva 150 €");
-over(JSON.stringify(VD.SAMOSTATNE.rad) === '{"M":750,"L":850,"XL":950}' && VD.SAMOSTATNE.rohoz === 340 && VD.SAMOSTATNE.predok === 390, "samostatné ceny 750 / 850 / 950, 340 a 390 €");
+over(JSON.stringify(VD.SAMOSTATNE.rad) === '{"M":818,"L":928,"XL":1038}' && VD.SAMOSTATNE.rohoz === 373 && VD.SAMOSTATNE.predok === 390, "samostatné ceny 818 / 928 / 1038, 373 a 390 € (cenník SK 30. 11. 2026)");
 
 const st = (z) => V.rozborVclass(surZ(konf(z)), MAPA);
 const pon = (s, o) => V.ponukyVclass(s, MAPA, o || {}).map((x) => x.kluc === "vrstva2" ? "vrstva2 +" + x.moznosti[0].rozdiel.s + " " + x.odporucana

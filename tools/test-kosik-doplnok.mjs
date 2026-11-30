@@ -796,7 +796,7 @@ await test("sLimitom: visiaca požiadavka -> null po limite, chyba -> null, výs
 await test("ponuka druhej vrstvy: trvalý neúspech -> stránka dvojvrstvového produktu sa nesťahuje pri každom otvorení košíka", async () => {
   const volby = { 85: "589", 88: "598", 74: "485" };
   const riadok = riadokV("63487", volby, SKB);
-  const kluc = "lcdPriplatky:v3:562035:/luxusne-autokoberce-dragonskin-elite-diamond-line/";
+  const kluc = "lcdPriplatky:v4:562035:/luxusne-autokoberce-dragonskin-elite-diamond-line/";
   const premenovany = JSON.parse(JSON.stringify(FV["sk/elite-diamond"]));
   premenovany.sels.find((x) => String(x.id) === "85").n = "rozloženie";
   const html = strankaProduktu(premenovany);
@@ -1340,8 +1340,8 @@ await test("1V: samostatneCenyKonfigurator — Classic a box z cache košíka, P
     rovne([s.classic, s.premium, s.zaklad, s.box1.S, s.box1.M, s.box1.XL], [230, 340, 197, 197, 207, 246]);
     rovne([A.samostatneBoxy(s, 1, "S"), A.samostatneBoxy(s, 2, "S", "S"), A.samostatneBoxy(s, 2, "M", "L")], [197, 394, 197 + 10 + 232]);
     rovne(stiahnute.map((u) => u.replace(/^.*?\/\/[^/]+/, "")).sort(), ["/luxusny-boxi-do-kufra/", "/luxusny-koberced-do-kufra-dragonskin-klasik/", "/luxusny-koberced-do-kufra-dragonskin-premium/"]);
-    pravda(localStorage.getItem("lcdSamostatne:v3:562035:"), "Classic + box v kľúči košíka (košík ich použije bez sťahovania)");
-    pravda(localStorage.getItem("lcdSamostatnePremium:v1:562035:"), "Premium vo vlastnom kľúči");
+    pravda(localStorage.getItem("lcdSamostatne:v4:562035:"), "Classic + box v kľúči košíka (košík ich použije bez sťahovania)");
+    pravda(localStorage.getItem("lcdSamostatnePremium:v2:562035:"), "Premium vo vlastnom kľúči");
     // druhé načítanie stránky: všetko z localStorage, nič sa nesťahuje
     stiahnute.length = 0;
     const B = await import("../assets/js/lcdKosikDoplnok.js?samostatne1v=2");

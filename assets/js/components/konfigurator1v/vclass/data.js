@@ -128,8 +128,11 @@ export const BOX_FARBY = [
 ];
 
 /** Riadok „Samostatne“ na dlaždiciach, ponuka ako pri autách (Michal 7. 11. 2026). Predajné ceny sú len v Shoptete, toto je porovnanie:
- *  predok = odporúčaná cena predných sedadiel (Michal 7. 11. 2026: aj tam nech je zľava), rad = cena 2. a 3. radu pred znížením, rohoz = samostatná rohož Premium na webe, box = samostatný box 616 na webe (overené 7. 11. 2026). */
-export const SAMOSTATNE = { predok: 390, rad: { M: 750, L: 850, XL: 950 }, rohoz: 340, box: { S: 197, M: 207, L: 232, XL: 246 } };
+ *  predok = odporúčaná cena predných sedadiel (Michal 7. 11. 2026: aj tam nech je zľava), rad = cena samotného 2. a 3. radu (základ + „Len 2. a 3. rad“),
+ *  rohoz = cena samotnej rohože (základ + „Len rohož do kufra“), box = samostatný box 616 na webe.
+ *  Nový cenník SK od 30. 11. 2026 (2026-11-17-cennik-sk-od-1-12.xlsx, overené naživo): základ 329, len 2. a 3. rad +489 / +599 / +709 -> 818 / 928 / 1038,
+ *  len rohož +44 -> 373, box 616 209 / 219 / 249 / 269 (predtým 750 / 850 / 950, 340, 197 / 207 / 232 / 246). predok 390 v cenníku nie je -> bez zmeny. */
+export const SAMOSTATNE = { predok: 390, rad: { M: 818, L: 928, XL: 1038 }, rohoz: 373, box: { S: 209, M: 219, L: 249, XL: 269 } };
 
 /** Kroky v poradí (Michal 7. 11. 2026): predné sedadlá, 2. a 3. rad aj rohož do kufra sú v jednom kroku Rozloženie, každý krok končí
  *  tlačidlom „Pokračujte ďalej“, po výbere sa neskáče. Cena začína na jednovrstvových autokobercoch k predným sedadlám. */
