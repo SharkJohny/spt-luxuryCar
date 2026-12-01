@@ -422,7 +422,8 @@ export function potvrdenieZKroku1(html, sablona, mena) {
  * DPH v súhrne pokladne (len SK, platca DPH od 1. 12. 2026; Michal 30. 11. schválil náhľad): pod veľkou sumou „Celkom
  * k úhrade“ dva malé sivé riadky „z toho DPH 23 %“ a „cena bez DPH“; natívny riadok Shoptetu „Cena bez DPH“ vedľa sumy
  * skryje CSS (.lcd-opc-dph-on). DPH = celok − cena bez DPH zo Shoptetu (riadky sa vždy sčítajú na celok).
- * CZ (neplatca) Shoptet riadok bez DPH nekreslí a trh nie je sk -> nič. Idempotentné (súhrn sa prekresľuje).
+ * CZ: od 1. 12. 2026 Shoptet „plátce DPH“ s 0 % kreslí aj „Cena bez DPH“ — skryje ho CSS (html[lang="cs"] .price-secondary
+ * v _lcdOpc.scss); tu sa na CZ nič nepridá. Idempotentné (súhrn sa prekresľuje).
  */
 export function vlozDph(box, trh) {
   if (trh !== "sk" || !box) return null;
