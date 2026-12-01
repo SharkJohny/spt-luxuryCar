@@ -14819,7 +14819,10 @@ html.lcd-opc body.in-krok-2 #summary-box .lcd-opc-dph span:nth-child(even){text-
 /* CZ (Michal 1. 12. 2026): v Shoptete „plátce DPH“ s nulovou sadzbou -> Shoptet pridal do súhrnu košíka aj pokladne
    „Cena bez DPH“ (rovnaká suma); na CZ sa DPH nikde neukazuje -> riadok preč bez prázdneho miesta (súhrn ako predtým) */
 html[lang="cs"] .price-wrapper .price-secondary,
-html[lang="cs"] .price-wrapper [data-testid="recapFullPriceNoVat"]{display:none !important}
+html[lang="cs"] .price-wrapper [data-testid="recapFullPriceNoVat"],
+/* košík: _lcdKosik.scss má body.in-kosik #cart-wrapper .price-wrapper .price-label{display:block !important} -> silnejší selektor s ID */
+html[lang="cs"] body #cart-wrapper .price-wrapper .price-secondary,
+html[lang="cs"] body #summary-box .price-wrapper .price-secondary{display:none !important}
 html.lcd-opc body.in-krok-2 #summary-box.lcd-opc-prepocet::after{margin:6px 0 0}
 /* PC (revízia A1, N1 — povinný súhlas celý nad kartou na 1366×657 / 768): riadky súm 6 -> 4 px od položiek, „Celkom k úhrade“
    6 + 8 -> 4 + 6 px od linky */
