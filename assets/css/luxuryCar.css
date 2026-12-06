@@ -24794,8 +24794,7 @@ html.lcd-blog-v2 body.in-blog .overall-wrapper{overflow:clip}
 /* prejdenie mysou: tmavsie, nie svetlejsie (predtym #8f7020 na #eceae5 3,88:1 -> #5f4a12 7,06:1; kontrast 8. 11. 2026) */
 #lcd-blog .cl-text a:hover{color:#5f4a12;text-decoration-color:var(--gold)}
 #lcd-blog .cl-text .cl-uvod,#lcd-blog .cl-text .uvod{font-size:clamp(20px,1.9vw,24px);line-height:1.6;color:var(--ink);font-weight:600}
-#lcd-blog .cl-text .cl-uvod:first-letter,#lcd-blog .cl-text .uvod:first-letter{float:left;font-family:var(--disp);font-weight:800;font-size:3.6em;line-height:.82;
-  margin:.06em .14em 0 0;color:var(--gold-lo)} /* inicialka (velke pismo): predtym #c49b31 na #eceae5 2,16:1 -> #8f7020 3,88:1 (kontrast 8. 11. 2026) */
+/* inicialka zrusena 6. 12. 2026 (Michal: matie, zle sa cita) */
 #lcd-blog .cl-text b,#lcd-blog .cl-text strong{color:var(--ink);font-weight:700}
 #lcd-blog .cl-text h2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;
   margin:2.3em 0 .75em;font-size:clamp(23px,2.3vw,31px);line-height:1.2;text-transform:none;letter-spacing:0;
