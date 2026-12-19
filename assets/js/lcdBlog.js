@@ -356,7 +356,8 @@ function normalizuj(text) {
     else if (st.indexOf("float:left") !== -1 && s.parentNode.tagName === "P") rozbal(s);  /* inicialka */
   });
   [].forEach.call(text.querySelectorAll("ul[style]"), function (u) { u.classList.add("cl-kos"); });
-  [].forEach.call(text.querySelectorAll("a[style]"), function (a) {
+  /* Produktové pásy z Blog linky (data-blog-okno) majú vlastný vzhľad: nemeniť na zlaté tlačidlo ani im nemazať štýl. */
+  [].forEach.call(text.querySelectorAll("a[style]:not([data-blog-okno])"), function (a) {
     var st = (a.getAttribute("style") || "").toLowerCase();
     if (st.indexOf("1fa64a") !== -1 || (st.indexOf("background") !== -1 && st.indexOf("padding") !== -1)) {
       a.className = "btn";
@@ -397,7 +398,7 @@ function normalizuj(text) {
     p.replaceWith(tab);
   });
   [].forEach.call(text.querySelectorAll("figure"), function (f) { f.classList.add("cl-fig"); });
-  [].forEach.call(text.querySelectorAll("[style]"), function (n) { n.removeAttribute("style"); });
+  [].forEach.call(text.querySelectorAll("[style]"), function (n) { if (!n.closest("[data-blog-okno]")) n.removeAttribute("style"); });
   [].forEach.call(text.querySelectorAll("font"), rozbal);
 }
 /* FAQ: v1 = <p><b>Otazka?</b><br>odpoved</p>, nahradny tvar kontraktu = div.cl-otazka > h3 + div.odp */
@@ -502,7 +503,8 @@ function clanok() {
     text.insertBefore(tm, text.firstChild);
   }
   /* CTA karta k teme v texte, ked ju clanok nema */
-  if (!text.querySelector(".cl-cta")) {
+  /* Článok z Blog linky má vlastné produktové pásy, druhú kartu by mal dvakrát. */
+  if (!text.querySelector(".cl-cta, [data-blog-okno]:not([data-blog-okno=text]):not([data-blog-okno=fotka]):not([data-blog-okno=cta])")) {
     var cta = prvok("a", "cl-cta");
     cta.href = pt.url;
     cta.innerHTML = '<span class="cl-cta-t"><span class="eyebrow">' + esc(eyebrow) + "</span><b>" + pt.t[0] + "</b><small>" + pt.t[1] +
