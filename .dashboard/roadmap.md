@@ -718,3 +718,5 @@ Plán: `/Users/sharkjohny/.claude/plans/misty-singing-muffin.md`.
 - [ ] Vydanie: commit, push, prepnutie verzie (nerobí sa bez pokynu)
 
 - [x] Blog: produktové pásy z Blog linky (data-blog-okno) si na webe nechajú vlastný vzhľad a článok s nimi nedostane druhú automatickú kartu (19. 12. 2026)
+
+- [x] 24. 12. 2026: odpoveď „Koľko stojí poštovné?“ pod konfigurátorom 1V (598, dvoj, classic, premium, boxy, vzorky; SK aj CZ) podľa skutočných súm z pokladne: SK 7 €, do ČR a EÚ od 13 €; CZ 150 Kč do ČR aj SR, ostatné od 375 Kč (predtým „úplne zadarmo“)
