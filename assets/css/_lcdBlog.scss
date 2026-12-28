@@ -317,6 +317,13 @@ html.lcd-blog-v2 body.in-blog .overall-wrapper{overflow:clip}
 #lcd-blog .cl-fig figcaption{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:14px;color:var(--mute);line-height:1.5;font-family:var(--body)}
 #lcd-blog .cl-fig figcaption:before{content:"";flex:none;width:22px;height:1px;background:var(--gold);transform:translateY(-4px)}
 #lcd-blog .cl-fig figcaption:first-letter{text-transform:uppercase}
+/* fotky z Blog linky (28. 12. 2026): hlavna za uvodom nizsia, fotky v texte vpravo s obtekanim; na telefone cez celu sirku */
+@media(min-width:700px){
+  #lcd-blog .cl-text .cl-fig--uvod>a,#lcd-blog .cl-text .cl-fig--uvod>img{aspect-ratio:9/4}
+  #lcd-blog .cl-text .cl-fig--vpravo{float:right;clear:right;width:45%;margin:.45em 0 1.1em 28px}
+  #lcd-blog .cl-text :is(h2,.cl-tab,.cl-kos,.cl-video,.cl-recenzia,.cl-vytah,.cl-cta,.cl-faq,.cl-tlacidlo,.cl-ps){clear:both}
+  #lcd-blog .cl-text:has(.cl-fig--vpravo):after{content:"";display:block;clear:both}
+}
 
 #lcd-blog .cl-vytah{position:relative;margin:2.2em 0;padding:34px 0 30px clamp(0px,3vw,30px);
   border-top:1px solid rgba(155,122,36,.35);border-bottom:1px solid rgba(155,122,36,.35)}

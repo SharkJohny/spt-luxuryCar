@@ -397,8 +397,17 @@ function normalizuj(text) {
       "</tr></thead><tbody>" + telo.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>");
     p.replaceWith(tab);
   });
-  [].forEach.call(text.querySelectorAll("figure"), function (f) { f.classList.add("cl-fig"); });
-  [].forEach.call(text.querySelectorAll("[style]"), function (n) { if (!n.closest("[data-blog-okno]")) n.removeAttribute("style"); });
+  /* Umiestnenie fotiek z Blog linky je len v inline štýle: pred jeho zmazaním si ho zapamätá trieda (CSS cl-fig--*). */
+  [].forEach.call(text.querySelectorAll("figure"), function (f) {
+    var st = (f.getAttribute("style") || "").replace(/\s/g, "").toLowerCase(), im = f.querySelector("img");
+    f.classList.add("cl-fig");
+    if (st.indexOf("float:right") !== -1) f.classList.add("cl-fig--vpravo");
+    else if (im && (im.getAttribute("style") || "").replace(/\s/g, "").toLowerCase().indexOf("max-height:320px") !== -1) f.classList.add("cl-fig--uvod");
+  });
+  /* Vlastný štýl si nechajú len pásy a zelené tlačidlo; odkazy v texte a fotky majú vzhľad webu. */
+  [].forEach.call(text.querySelectorAll("[style]"), function (n) {
+    if (!n.closest("[data-blog-okno]:not([data-blog-okno=text]):not([data-blog-okno=fotka])")) n.removeAttribute("style");
+  });
   [].forEach.call(text.querySelectorAll("font"), rozbal);
 }
 /* FAQ: v1 = <p><b>Otazka?</b><br>odpoved</p>, nahradny tvar kontraktu = div.cl-otazka > h3 + div.odp */
