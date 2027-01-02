@@ -689,9 +689,9 @@ window.LCD_REVIEWS = {
       "relativeDate": "Pred 57 týždňami",
       "text": "Veľmi seriózne jednanie , rýchla a veľmi ústretová reakcia na reklamáciu ktorá sa týkala rozmeru zadnej rohože na Ssangyong TORRES 2023. Bolo to nové auto na ktoré ešte neboli matrice na šitie a doriešili dodanie novej rohože . Túto firmu môžem len odporučiť všetkým čo chcú mať luxusné koberce vo svojom aute . Ďakujem .",
       "photos": [
-        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-1.jpg",
-        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-2.jpg",
-        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-0.jpg"
+        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-1.jpg?v=2",
+        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-2.jpg?v=2",
+        "https://cdn.myshoptet.com/usr/shoptet.jankucera.work/user/documents/eshopy/luxuryCar/assets/img/reviews/rg-29-0.jpg?v=2"
       ],
       "url": "https://www.google.com/search?q=luxurycardesign",
       "language": "sk",
